@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrot Academy — Fine Illustration & Creative Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ivory: #FBF9F5;
+      --stone: #F1ECE3;
+      --charcoal: #1E1C1A;
+      --muted: #66605B;
+      --terracotta: #E05A1E;
+      --terracotta-dark: #BA4410;
+      --hairline: #DCD5C9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--ivory);
+      color: var(--charcoal);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    .serif {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      line-height: 1.14;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* NAVBAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(251, 249, 245, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 82px;
+    }
+
+    .brand img {
+      height: 36px;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--charcoal);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .nav-links a:hover {
+      color: var(--terracotta);
+    }
+
+    .btn-editorial {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 26px;
+      background: var(--charcoal);
+      color: var(--ivory);
+      border: 1px solid var(--charcoal);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-editorial:hover {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--charcoal);
+    }
+
+    .btn-ghost:hover {
+      background: var(--charcoal);
+      color: var(--ivory);
+    }
+
+    /* HERO */
+    .hero-atelier {
+      padding: 68px 0 84px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .hero-top-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      padding-bottom: 20px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 52px;
+      align-items: end;
+    }
+
+    .hero-layout h1 {
+      font-size: clamp(2.7rem, 4.8vw, 4.2rem);
+      font-weight: 600;
+    }
+
+    .hero-layout h1 em {
+      font-style: italic;
+      color: var(--terracotta);
+    }
+
+    .hero-intro p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-banner-frame {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+    }
+
+    .frame-box img {
+      width: 100%;
+      height: 410px;
+      object-fit: cover;
+      display: block;
+      border: 1px solid var(--hairline);
+    }
+
+    .frame-caption {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    section {
+      padding: 92px 0;
+    }
+
+    .sec-head-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: end;
+      padding-bottom: 36px;
+      margin-bottom: 48px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .kicker {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--terracotta);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .sec-head-split h2 {
+      font-size: clamp(2.1rem, 3.5vw, 3rem);
+    }
+
+    .sec-head-split p {
+      color: var(--muted);
+    }
+
+    /* PROGRAM (SHORT COURSE + BOOTCAMP SETARA) */
+    .atelier-programs {
+      background: var(--stone);
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .program-dual {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 32px;
+    }
+
+    .atelier-panel {
+      background: var(--ivory);
+      border: 1px solid var(--hairline);
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .track-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin: 24px 0 30px;
+      border-top: 1px solid var(--hairline);
+      padding-top: 22px;
+    }
+
+    .track-item {
+      border-left: 2px solid var(--terracotta);
+      padding-left: 14px;
+    }
+
+    .track-item h4 {
+      font-size: 1.35rem;
+      margin-bottom: 4px;
+    }
+
+    .track-item p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .bootcamp-list {
+      list-style: none;
+      margin: 24px 0 30px;
+      border-top: 1px solid var(--hairline);
+      padding-top: 16px;
+      font-size: 0.9rem;
+    }
+
+    .bootcamp-list li {
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--hairline);
+      color: var(--muted);
+    }
+
+    /* ARTWORK OF THE MONTH (8 KARYA - 4 PER BARIS) */
+    .exhibition-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .work-item img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border: 1px solid var(--hairline);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .work-item h4 {
+      font-size: 1.3rem;
+    }
+
+    .work-item span {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    /* EVENTS ARCHIVE */
+    .events-atelier {
+      background: var(--stone);
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .event-row {
+      display: grid;
+      grid-template-columns: 220px 1fr 220px;
+      gap: 28px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--hairline);
+      align-items: center;
+    }
+
+    .event-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    /* PHILOSOPHY & LEGALITY */
+    .philosophy-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .blockquote-art {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.1rem;
+      font-style: italic;
+      line-height: 1.3;
+      margin-bottom: 20px;
+      padding-left: 22px;
+      border-left: 2px solid var(--terracotta);
+    }
+
+    .accreditation-card {
+      margin-top: 24px;
+      padding: 20px 22px;
+      background: var(--stone);
+      border: 1px solid var(--hairline);
+      font-size: 0.86rem;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--charcoal);
+      color: #C9C2B8;
+      padding: 68px 0 32px;
+    }
+
+    .footer-cols {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1.5fr;
+      gap: 40px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-logo-wrap {
+      background: var(--ivory);
+      display: inline-block;
+      padding: 8px 14px;
+      margin-bottom: 16px;
+    }
+
+    .footer-logo-wrap img {
+      height: 30px;
+      display: block;
+    }
+
+    footer h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--ivory);
+      margin-bottom: 16px;
+    }
+
+    footer a {
+      color: #E05A1E;
+      text-decoration: none;
+    }
+
+    @media (max-width: 980px) {
+
+      .hero-layout,
+      .sec-head-split,
+      .program-dual,
+      .philosophy-split {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-banner-frame,
+      .footer-cols {
+        grid-template-columns: 1fr;
+      }
+
+      .exhibition-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .event-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+
+      .track-list,
+      .exhibition-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="container nav-bar">
+      <a href="#" class="brand">
+        <img src="logo-Carrot-Academy-web-width-500.png" alt="Carrot Academy">
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#program">Program</a></li>
+        <li><a href="#artwork">Artwork of The Month</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#filosofi">Institusi</a></li>
+      </ul>
+
+      <a class="btn-editorial"
+        href="https://wa.me/6285727766888?text=Halo%20Carrot%20Academy,%20saya%20ingin%20konsultasi%20program%20dan%20Trial%20Class."
+        target="_blank">WhatsApp Kami</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero-atelier">
+    <div class="container">
+      <div class="hero-top-meta">
+        <span>Jakarta • Est. 2008</span>
+        <span>Non-Formal Illustration & Visual Arts Institution</span>
+      </div>
+
+      <div class="hero-layout">
+        <div>
+          <h1>Kreativitas adalah <em>keunggulan manusia</em> yang tak tergantikan.</h1>
+        </div>
+        <div class="hero-intro">
+          <p>Di tengah percepatan teknologi dan kecerdasan buatan, kemampuan mengamati, merancang gagasan orisinal, dan
+            mengeksekusi karya visual menjadi fondasi penting bagi anak, remaja, maupun calon ilustrator profesional.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-editorial"
+              href="https://wa.me/6285727766888?text=Halo%20Carrot%20Academy,%20saya%20ingin%20jadwalkan%20Trial%20Class."
+              target="_blank">Jadwalkan Trial Class</a>
+            <a href="#program" class="btn-editorial btn-ghost">Eksplorasi Program</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-banner-frame">
+        <div>
+          <div class="frame-box">
+            <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1100&q=80"
+              alt="Studio Belajar Carrot Academy">
+          </div>
+          <div class="frame-caption">
+            <span>Fig 01. Pendampingan Studio & Kurikulum Bertahap</span>
+            <span>Pulomas, Jakarta Timur</span>
+          </div>
+        </div>
+        <div>
+          <div class="frame-box">
+            <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=700&q=80"
+              alt="Eksplorasi Medium Seni">
+          </div>
+          <div class="frame-caption">
+            <span>Fig 02. Traditional & Digital Medium</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAM: SHORT COURSE & BOOTCAMP (INDEX SETARA) -->
+  <section id="program" class="atelier-programs">
+    <div class="container">
+      <div class="sec-head-split">
+        <div>
+          <span class="kicker">Program Akademik</span>
+          <h2>Everybody Can Draw</h2>
+        </div>
+        <p>Silabus disusun secara sistematis agar pemula tanpa dasar menggambar sekalipun dapat berkembang terarah.
+          Hubungi tim kami melalui WhatsApp untuk rincian jadwal dan biaya.</p>
+      </div>
+
+      <div class="program-dual">
+        <!-- SHORT COURSE -->
+        <div class="atelier-panel">
+          <span class="kicker">Program Reguler Berjenjang</span>
+          <h3 style="font-size: 2.2rem; margin-bottom: 10px;">Short Course</h3>
+          <p style="color: var(--muted); font-size: 0.95rem;">Empat jalur pembelajaran yang disesuaikan dengan tahap
+            penguasaan teknik dan tujuan karya siswa:</p>
+
+          <div class="track-list">
+            <div class="track-item">
+              <h4>Foundation Studio</h4>
+              <p>Membangun kepekaan garis, bentuk dasar, proporsi, dan eksplorasi media seni rupa.</p>
+            </div>
+            <div class="track-item">
+              <h4>Studio Class</h4>
+              <p>Penguatan teknik ilustrasi, pencahayaan, anatomi, dan komposisi warna secara bertahap.</p>
+            </div>
+            <div class="track-item">
+              <h4>Accelerated</h4>
+              <p>Program percepatan materi bagi siswa yang ingin mendalami teknik secara lebih intensif.</p>
+            </div>
+            <div class="track-item">
+              <h4>Portfolio</h4>
+              <p>Kurasi dan pengembangan karya terarah untuk persiapan studi lanjut, kompetisi, maupun karier.</p>
+            </div>
+          </div>
+
+          <a class="btn-editorial" style="margin-top:auto;"
+            href="https://wa.me/6285727766888?text=Halo%20Carrot%20Academy,%20saya%20ingin%20konsultasi%20detail%20Short%20Course%20(Foundation%20Studio,%20Studio%20Class,%20Accelerated,%20Portfolio)."
+            target="_blank">Detail Short Course via WhatsApp</a>
+        </div>
+
+        <!-- BOOTCAMP -->
+        <div class="atelier-panel">
+          <span class="kicker">Program Tematik & Liburan</span>
+          <h3 style="font-size: 2.2rem; margin-bottom: 10px;">Bootcamp</h3>
+          <p style="color: var(--muted); font-size: 0.95rem;">Kelas intensif berdurasi singkat dengan topik spesifik dan
+            target penyelesaian karya dalam satu periode.</p>
+
+          <ul class="bootcamp-list">
+            <li>• Edisi liburan sekolah (Nataru, Imlek, dan Lebaran)</li>
+            <li>• Fokus topik: Character Design, Digital Art, & Crafting</li>
+            <li>• Terbuka untuk anak, remaja, maupun umum</li>
+          </ul>
+
+          <a class="btn-editorial btn-ghost" style="margin-top:auto;"
+            href="https://wa.me/6285727766888?text=Halo%20Carrot%20Academy,%20saya%20ingin%20info%20jadwal%20dan%20detail%20program%20Bootcamp."
+            target="_blank">Detail Bootcamp via WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTWORK OF THE MONTH (8 KARYA - 4 PER BARIS) -->
+  <section id="artwork">
+    <div class="container">
+      <div class="sec-head-split">
+        <div>
+          <span class="kicker">Kurasi Bulanan</span>
+          <h2>Artwork of The Month</h2>
+        </div>
+        <p>Delapan karya pilihan dari siswa Carrot Academy yang menampilkan eksplorasi teknik dan karakter visual
+          masing-masing.</p>
+      </div>
+
+      <div class="exhibition-grid">
+        <div class="work-item">
+          <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=600&q=80"
+            alt="Artwork 01">
+          <h4>01. Harmoni Warna Dasar</h4>
+          <span>Foundation Studio</span>
+        </div>
+        <div class="work-item">
+          <img src="https://images.unsplash.com/photo-1547891654-e66ed7ebb968?auto=format&fit=crop&w=600&q=80"
+            alt="Artwork 02">
+          <h4>02. Atmospheric Landscape</h4>
+          <span>Studio Class</span>
+        </div>
+        <div class="work-item">
+          <img src="https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?auto=format&fit=crop&w=600&q=80"
+            alt="Artwork 03">
+          <h4>03. Studi Tekstur & Cahaya</h4>
+          <span>Studio Class</span>
+        </div>
+        <div class="work-item">
+          <img src="https://images.unsplash.com/photo-1561214115-f2f134cc4912?auto=format&fit=crop&w=600&q=80"
+            alt="Artwork 04">
+          <h4>04. Character Expression</h4>
+          <span>Accelerated</span>
+        </div>
+        <div class="work-item">
+          <img src="https://images.unsplash.com/photo-1515405295579-ba7b45403062?auto=format&fit=crop&w=600&q=80"
+            alt="Artwork 05">
+          <h4>05. Dynamic Figure Study</h4>
+          <span>Portfolio Track</span>
+        </div>
+        <div class="work-item">
+          <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80"
+            alt="Artwork 06">
+          <h4>06. Narrative Illustration</h4>
+          <span>Portfolio Track</span>
+        </div>
+        <div class="work-item">
+          <img src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=600&q=80"
+            alt="Artwork 07">
+          <h4>07. Imajinasi & Bentuk</h4>
+          <span>Foundation Studio</span>
+        </div>
+        <div class="work-item">
+          <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80"
+            alt="Artwork 08">
+          <h4>08. Holiday Special Project</h4>
+          <span>Bootcamp Edition</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section id="events" class="events-atelier">
+    <div class="container">
+      <div class="sec-head-split">
+        <div>
+          <span class="kicker">Kalender Kegiatan</span>
+          <h2>Carrot Events & Seasonal</h2>
+        </div>
+        <p>Program perayaan kreatif, pameran karya, dan kelas liburan tematik yang diselenggarakan studio kami.</p>
+      </div>
+
+      <div class="event-row">
+        <div>
+          <span class="event-tag">Oktober – November 2026</span>
+          <div style="font-size:0.82rem; color:var(--muted);">Arsip Kegiatan</div>
+        </div>
+        <div>
+          <h3 style="font-size:1.75rem; margin-bottom:6px;">SPOOKTACULAR 2026</h3>
+          <p style="color:var(--muted); font-size:0.94rem;">Perayaan Halloween studio yang memadukan parade kostum
+            karakter, sesi melukis tematik, serta apresiasi kreativitas siswa dan tim pengajar.</p>
+        </div>
+        <div style="text-align:right;">
+          <span style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted);">Telah
+            Terlaksana</span>
+        </div>
+      </div>
+
+      <div class="event-row">
+        <div>
+          <span class="event-tag">Desember 2026 • Aktif</span>
+          <div style="font-size:0.82rem; color:var(--muted);">Program Akhir Tahun</div>
+        </div>
+        <div>
+          <h3 style="font-size:1.75rem; margin-bottom:6px;">Event Nataru 2026 (Natal & Tahun Baru)</h3>
+          <p style="color:var(--muted); font-size:0.94rem;">Rangkaian kelas liburan akhir tahun dan proyek ilustrasi
+            spesial menyambut Natal 2026 dan Tahun Baru 2027.</p>
+        </div>
+        <div>
+          <a class="btn-editorial" style="width:100%;"
+            href="https://wa.me/6285727766888?text=Halo%20Carrot%20Academy,%20saya%20ingin%20info%20Event%20Nataru%202026."
+            target="_blank">Info Nataru 2026</a>
+        </div>
+      </div>
+
+      <div class="event-row" style="border-bottom:none;">
+        <div>
+          <span class="event-tag">Mendatang • 2027</span>
+          <div style="font-size:0.82rem; color:var(--muted);">Agenda Berikutnya</div>
+        </div>
+        <div>
+          <h3 style="font-size:1.75rem; margin-bottom:6px;">Imlek & Lebaran Creative Camp 2027</h3>
+          <p style="color:var(--muted); font-size:0.94rem;">Program tematik spesial menyambut perayaan Tahun Baru Imlek
+            2027 dan masa libur Lebaran 2027.</p>
+        </div>
+        <div>
+          <a class="btn-editorial btn-ghost" style="width:100%;"
+            href="https://wa.me/6285727766888?text=Halo%20Carrot%20Academy,%20saya%20ingin%20dapat%20info%20saat%20Event%20Imlek%20dan%20Lebaran%202027%20dibuka."
+            target="_blank">Reservasi Info 2027</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY & LEGALITY -->
+  <section id="filosofi">
+    <div class="container philosophy-split">
+      <div>
+        <span class="kicker">Misi Kami • We Love Drawing</span>
+        <blockquote class="blockquote-art">
+          “Every artist was first an amateur.”
+        </blockquote>
+        <p style="color: var(--muted);">Kami percaya setiap siswa memiliki keunikan, kecepatan bertumbuh, dan impian
+          yang tidak dapat dibandingkan satu sama lain.</p>
+
+        <div class="accreditation-card">
+          <strong>Legalitas & Akreditasi Lembaga</strong><br>
+          Dikelola oleh <strong>PT. Karoten Asia Pasifik</strong> — Satuan Pendidikan Nonformal dengan Izin Pendirian
+          dan Izin Operasional Lembaga Kursus Pelatihan Nomor:<br>
+          <code style="color: var(--terracotta-dark);">1/A.5a/31.75.02.1001.42.K-1.b/3/TM.08.18/e/2024</code>
+        </div>
+      </div>
+
+      <div>
+        <div class="frame-box">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80"
+            alt="Mentoring di Carrot Academy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-cols">
+        <div>
+          <div class="footer-logo-wrap">
+            <img src="logo-Carrot-Academy-web-width-500.png" alt="Carrot Academy">
+          </div>
+          <p style="font-size:0.9rem;">Lembaga kursus ilustrasi dan seni rupa di Indonesia sejak 2008.</p>
+        </div>
+        <div>
+          <h4>Kontak Resmi</h4>
+          <p style="font-size:0.9rem;">WhatsApp: <a href="https://wa.me/6285727766888"
+              target="_blank">0857-2776-6888</a></p>
+          <p style="font-size:0.9rem; margin-top:6px;">Email: <a
+              href="mailto:info@carrotacademy.com">info@carrotacademy.com</a></p>
+        </div>
+        <div>
+          <h4>Studio Jakarta</h4>
+          <p style="font-size:0.9rem;">Pertokoan Pulomas, Komplek Jl. Perintis Kemerdekaan No.4 Blok 1, RT.8/RW.8, Pulo
+            Gadung, Kec. Pulo Gadung, Jakarta, Daerah Khusus Ibukota Jakarta 13210</p>
+        </div>
+      </div>
+      <p style="margin-top: 28px; font-size: 0.8rem; color: #8C857B;">© 2026 Carrot Academy — PT. Karoten Asia Pasifik.
+      </p>
+    </div>
+  </footer>
+
+</body>
+
+</html>
