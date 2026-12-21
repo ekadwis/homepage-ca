@@ -778,12 +778,66 @@
 
         @media (max-width: 560px) {
 
-            .art-grid-8,
-            .portfolio-grid-v3,
-            .wip-grid-v3,
             .all-tracks-mini {
                 grid-template-columns: 1fr;
             }
+        }
+
+        /* LOGO POLISH, MOBILE BURGER MENU & CAROUSEL (v3) */
+        .brand img { height: 36px; width: auto; max-width: 100%; object-fit: contain; }
+
+        .mobile-burger-btn {
+            display: none; flex-direction: column; justify-content: center; gap: 5px;
+            width: 42px; height: 42px; padding: 8px; background: #FFFFFF; border: 1.5px solid var(--dark); border-radius: 4px; cursor: pointer;
+        }
+        .mobile-burger-btn span { display: block; width: 100%; height: 2px; background: var(--dark); transition: transform 0.2s ease, opacity 0.2s ease; }
+        .mobile-burger-btn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .mobile-burger-btn.open span:nth-child(2) { opacity: 0; }
+        .mobile-burger-btn.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        .mobile-drawer { position: fixed; inset: 0; background: rgba(18, 19, 22, 0.72); z-index: 990; display: none; justify-content: flex-end; }
+        .mobile-drawer.open { display: flex; }
+        .mobile-drawer-inner {
+            width: min(320px, 86vw); height: 100%; background: #FFFFFF; border-left: 1.5px solid var(--dark);
+            padding: 84px 20px 28px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+        }
+        .mobile-nav-link, .mobile-group-btn {
+            display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 12px 14px;
+            background: var(--surface); border: 1.5px solid var(--dark); border-radius: 4px; font-weight: 700;
+            font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--dark); text-decoration: none; cursor: pointer; text-align: left;
+        }
+        .mobile-group-items { display: none; flex-direction: column; gap: 4px; padding: 6px 0 4px 12px; }
+        .mobile-nav-group.open .mobile-group-items { display: flex; }
+        .mobile-group-items a {
+            padding: 9px 12px; background: #FFFFFF; border: 1px solid var(--line); border-radius: 4px;
+            text-decoration: none; color: var(--dark); font-weight: 600; font-size: 0.84rem;
+        }
+        .mobile-cta-btn {
+            margin-top: 10px; display: flex; align-items: center; justify-content: center; padding: 13px 20px;
+            background: var(--orange); color: #FFFFFF; font-weight: 700; font-size: 0.9rem; border-radius: 6px; text-decoration: none;
+        }
+
+        .mobile-carousel-controls { display: none; align-items: center; justify-content: center; gap: 14px; margin-top: 18px; }
+        .carousel-btn {
+            width: 40px; height: 40px; background: #FFFFFF; border: 1.5px solid var(--dark); border-radius: 4px;
+            font-size: 1.15rem; font-weight: 700; color: var(--dark); cursor: pointer;
+        }
+        .carousel-counter { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.88rem; min-width: 54px; text-align: center; }
+
+        @media (max-width: 980px) {
+            header .btn-bold { display: none; }
+            .mobile-burger-btn { display: flex; }
+        }
+
+        @media (max-width: 767px) {
+            .brand img { height: 28px; }
+            .art-grid-8, .portfolio-grid-v3, .wip-grid-v3 {
+                display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px;
+                padding-bottom: 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+            }
+            .art-grid-8::-webkit-scrollbar, .portfolio-grid-v3::-webkit-scrollbar, .wip-grid-v3::-webkit-scrollbar { display: none; }
+            .art-grid-8 > *, .portfolio-grid-v3 > *, .wip-grid-v3 > * { flex: 0 0 100%; scroll-snap-align: center; }
+            .mobile-carousel-controls { display: flex; }
         }
     </style>
 </head>
@@ -950,7 +1004,7 @@
                     bulan ini. Klik gambar untuk memperbesar.</p>
             </div>
 
-            <div class="art-grid-8">
+            <div class="art-grid-8" id="aotmGrid">
                 <div class="art-tile" onclick="openArt(this)" data-desc="Studi ekspresi senyum dan tekstur kerutan wajah menggunakan pensil untuk menangkap kehangatan karakter.">
                     <div class="art-tile-img">
                         <span class="art-index">01 / 08</span>
@@ -1039,6 +1093,11 @@
                     </div>
                 </div>
             </div>
+            <div class="mobile-carousel-controls" data-target="aotmGrid">
+                <button type="button" class="carousel-btn" data-dir="prev" aria-label="Sebelumnya">&#8249;</button>
+                <span class="carousel-counter">1 / 8</span>
+                <button type="button" class="carousel-btn" data-dir="next" aria-label="Berikutnya">&#8250;</button>
+            </div>
         </div>
     </section>
 
@@ -1062,6 +1121,11 @@
             </div>
 
             <div class="portfolio-grid-v3" id="portfolioGrid"></div>
+            <div class="mobile-carousel-controls" data-target="portfolioGrid">
+                <button type="button" class="carousel-btn" data-dir="prev" aria-label="Sebelumnya">&#8249;</button>
+                <span class="carousel-counter">1 / 8</span>
+                <button type="button" class="carousel-btn" data-dir="next" aria-label="Berikutnya">&#8250;</button>
+            </div>
         </div>
     </section>
 
@@ -1077,6 +1141,11 @@
             </div>
 
             <div class="wip-grid-v3" id="wipGrid"></div>
+            <div class="mobile-carousel-controls" data-target="wipGrid">
+                <button type="button" class="carousel-btn" data-dir="prev" aria-label="Sebelumnya">&#8249;</button>
+                <span class="carousel-counter">1 / 6</span>
+                <button type="button" class="carousel-btn" data-dir="next" aria-label="Berikutnya">&#8250;</button>
+            </div>
         </div>
     </section>
 
@@ -1274,6 +1343,7 @@
                     </div>
                 </a>
             `).join('');
+            if (grid._updateCarousel) grid._updateCarousel();
         }
 
         function renderWip() {

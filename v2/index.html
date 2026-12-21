@@ -726,12 +726,66 @@
 
     @media (max-width: 560px) {
 
-      .track-list,
-      .exhibition-grid,
-      .portfolio-grid-v2,
-      .wip-grid-v2 {
+      .track-list {
         grid-template-columns: 1fr;
       }
+    }
+
+    /* LOGO POLISH, MOBILE BURGER MENU & CAROUSEL (v2) */
+    .brand img, .footer-logo-wrap img { height: 36px; width: auto; max-width: 100%; object-fit: contain; }
+
+    .mobile-burger-btn {
+      display: none; flex-direction: column; justify-content: center; gap: 5px;
+      width: 42px; height: 42px; padding: 8px; background: transparent; border: 1px solid var(--charcoal); cursor: pointer;
+    }
+    .mobile-burger-btn span { display: block; width: 100%; height: 2px; background: var(--charcoal); transition: transform 0.2s ease, opacity 0.2s ease; }
+    .mobile-burger-btn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .mobile-burger-btn.open span:nth-child(2) { opacity: 0; }
+    .mobile-burger-btn.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-drawer { position: fixed; inset: 0; background: rgba(30, 28, 26, 0.72); z-index: 990; display: none; justify-content: flex-end; }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer-inner {
+      width: min(320px, 86vw); height: 100%; background: var(--ivory); border-left: 1px solid var(--hairline);
+      padding: 84px 24px 28px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+    }
+    .mobile-nav-link, .mobile-group-btn {
+      display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 12px 14px;
+      background: var(--ivory); border: 1px solid var(--hairline); font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600; font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--charcoal); text-decoration: none; cursor: pointer; text-align: left;
+    }
+    .mobile-group-items { display: none; flex-direction: column; gap: 4px; padding: 6px 0 4px 12px; }
+    .mobile-nav-group.open .mobile-group-items { display: flex; }
+    .mobile-group-items a {
+      padding: 9px 12px; background: var(--stone); border: 1px solid var(--hairline);
+      text-decoration: none; color: var(--charcoal); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em;
+    }
+    .mobile-cta-btn {
+      margin-top: 12px; display: flex; align-items: center; justify-content: center; padding: 13px 20px;
+      background: var(--charcoal); color: var(--ivory); font-size: 0.82rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; text-decoration: none;
+    }
+
+    .mobile-carousel-controls { display: none; align-items: center; justify-content: center; gap: 16px; margin-top: 20px; }
+    .carousel-btn {
+      width: 40px; height: 40px; background: var(--ivory); border: 1px solid var(--charcoal);
+      font-size: 1.15rem; color: var(--charcoal); cursor: pointer;
+    }
+    .carousel-counter { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.1em; color: var(--muted); min-width: 54px; text-align: center; }
+
+    @media (max-width: 980px) {
+      header .btn-editorial { display: none; }
+      .mobile-burger-btn { display: flex; }
+    }
+
+    @media (max-width: 767px) {
+      .brand img { height: 28px; }
+      .exhibition-grid, .portfolio-grid-v2, .wip-grid-v2 {
+        display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px;
+        padding-bottom: 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      }
+      .exhibition-grid::-webkit-scrollbar, .portfolio-grid-v2::-webkit-scrollbar, .wip-grid-v2::-webkit-scrollbar { display: none; }
+      .exhibition-grid > *, .portfolio-grid-v2 > *, .wip-grid-v2 > * { flex: 0 0 100%; scroll-snap-align: center; }
+      .mobile-carousel-controls { display: flex; }
     }
   </style>
 </head>
@@ -904,7 +958,7 @@
         <p>Delapan karya pilihan dari siswa Carrot Academy yang menampilkan eksplorasi teknik dan karakter visual. Klik gambar untuk melihat versi penuh.</p>
       </div>
 
-      <div class="exhibition-grid">
+      <div class="exhibition-grid" id="aotmGrid">
         <div class="work-item" onclick="openLightbox('assets/artworks/aotm-grandma.webp', '01. Grandma — Ekspresi & Tekstur', 'Carmen Janice Lawadihardja • Portfolio Track (Pencil on Paper)', 'Studi ekspresi senyum dan tekstur kerutan wajah menggunakan pensil untuk menangkap kehangatan karakter.')">
           <img loading="lazy" src="assets/artworks/aotm-grandma.webp" alt="Artwork 01">
           <h4>01. Grandma (Ekspresi)</h4>
@@ -946,6 +1000,11 @@
           <span>Micheline Phie • Pencil</span>
         </div>
       </div>
+      <div class="mobile-carousel-controls" data-target="aotmGrid">
+        <button type="button" class="carousel-btn" data-dir="prev" aria-label="Sebelumnya">&#8249;</button>
+        <span class="carousel-counter">1 / 8</span>
+        <button type="button" class="carousel-btn" data-dir="next" aria-label="Berikutnya">&#8250;</button>
+      </div>
     </div>
   </section>
 
@@ -969,6 +1028,11 @@
       </div>
 
       <div class="portfolio-grid-v2" id="portfolioGrid"></div>
+      <div class="mobile-carousel-controls" data-target="portfolioGrid">
+        <button type="button" class="carousel-btn" data-dir="prev" aria-label="Sebelumnya">&#8249;</button>
+        <span class="carousel-counter">1 / 8</span>
+        <button type="button" class="carousel-btn" data-dir="next" aria-label="Berikutnya">&#8250;</button>
+      </div>
     </div>
   </section>
 
@@ -984,6 +1048,11 @@
       </div>
 
       <div class="wip-grid-v2" id="wipGrid"></div>
+      <div class="mobile-carousel-controls" data-target="wipGrid">
+        <button type="button" class="carousel-btn" data-dir="prev" aria-label="Sebelumnya">&#8249;</button>
+        <span class="carousel-counter">1 / 6</span>
+        <button type="button" class="carousel-btn" data-dir="next" aria-label="Berikutnya">&#8250;</button>
+      </div>
     </div>
   </section>
 
@@ -1151,6 +1220,7 @@
           </div>
         </a>
       `).join('');
+      if (grid._updateCarousel) grid._updateCarousel();
     }
 
     function renderWip() {
