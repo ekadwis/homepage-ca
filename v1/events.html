@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Events, Pameran &amp; Agenda Studio — Carrot Academy
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet"/>
+  <link href="styles.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header>
+   <div class="container nav-wrap">
+    <a class="logo-box" href="index.html">
+     <img alt="Carrot Academy" src="logo-Carrot-Academy-web-width-500.png"/>
+    </a>
+    <ul class="nav-menu">
+     <li>
+      <a href="program.html">
+       Program
+      </a>
+     </li>
+     <li class="nav-dropdown" id="karyaDropdown">
+      <button aria-expanded="false" class="nav-dropdown-btn" onclick="toggleNavDropdown('karyaDropdown', event)" type="button">
+       Karya Siswa
+       <span class="nav-dropdown-arrow">
+        ▼
+       </span>
+      </button>
+      <ul class="nav-dropdown-menu">
+       <li>
+        <a href="index.html#artwork" onclick="closeAllNavDropdowns()">
+         Artwork of The Month
+        </a>
+       </li>
+       <li>
+        <a href="index.html#portfolio" onclick="closeAllNavDropdowns()">
+         Portfolio Siswa
+        </a>
+       </li>
+       <li>
+        <a href="index.html#progress" onclick="closeAllNavDropdowns()">
+         Karya On Progress
+        </a>
+       </li>
+       <li>
+        <a href="alumni.html" onclick="closeAllNavDropdowns()">
+         Alumni &amp; Prestasi
+        </a>
+       </li>
+      </ul>
+     </li>
+     <li>
+      <a class="active-link" href="events.html">
+       Events
+      </a>
+     </li>
+     <li class="nav-dropdown" id="tentangDropdown">
+      <button aria-expanded="false" class="nav-dropdown-btn" onclick="toggleNavDropdown('tentangDropdown', event)" type="button">
+       Tentang Kami
+       <span class="nav-dropdown-arrow">
+        ▼
+       </span>
+      </button>
+      <ul class="nav-dropdown-menu">
+       <li>
+        <a href="about.html" onclick="closeAllNavDropdowns()">
+         Profil &amp; Metodologi
+        </a>
+       </li>
+       <li>
+        <a href="mentors.html" onclick="closeAllNavDropdowns()">
+         Profil Pengajar (7 Mentor)
+        </a>
+       </li>
+       <li>
+        <a href="contact.html" onclick="closeAllNavDropdowns()">
+         Kontak &amp; Trial Class
+        </a>
+       </li>
+      </ul>
+     </li>
+    </ul>
+    <a class="btn-art" href="contact.html">
+     Trial Class
+    </a>
+   </div>
+  </header>
+  <section class="page-hero">
+   <div class="container">
+    <span class="sticker-pill">
+     Kalender Kegiatan &amp; Pameran Studio
+    </span>
+    <h1>
+     Carrot Events &amp; Seasonal Program
+    </h1>
+    <p>
+     Rangkaian acara tematik, pameran internal, kompetisi kreatif, dan program liburan spesial Carrot Academy sepanjang tahun.
+    </p>
+   </div>
+  </section>
+  <section>
+   <div class="container grid-3">
+    <div class="art-card" style="display:flex; flex-direction:column;">
+     <span class="sticker-pill" style="background:#E2E8F0; margin-bottom:14px; width:fit-content;">
+      SELESAI • OKT – NOV 2026
+     </span>
+     <h3 style="font-size:1.45rem; margin-bottom:10px;">
+      SPOOKTACULAR 2026
+     </h3>
+     <p style="font-size:0.9rem; color:#444; margin-bottom:18px;">
+      Perayaan Halloween kreatif bersama siswa dan pengajar dengan parade kostum karakter, tantangan menggambar tematik, serta penganugerahan karya terbaik.
+     </p>
+     <span style="margin-top:auto; font-size:0.85rem; font-weight:700; color:#555;">
+      ✓ Arsip Event Studio
+     </span>
+    </div>
+    <div class="art-card" style="background:#FFF9EB; display:flex; flex-direction:column;">
+     <span class="sticker-pill" style="background:var(--coral); color:#fff; margin-bottom:14px; width:fit-content;">
+      SEDANG BERLANGSUNG • DES 2026
+     </span>
+     <h3 style="font-size:1.45rem; margin-bottom:10px;">
+      Event Nataru 2026 (Natal &amp; Tahun Baru)
+     </h3>
+     <p style="font-size:0.9rem; color:#444; margin-bottom:18px;">
+      Program spesial akhir tahun dan Holiday Art Bootcamp bertema perayaan Natal &amp; Tahun Baru. Cocok untuk mengisi waktu liburan dengan proyek ilustrasi seru.
+     </p>
+     <a class="btn-art" href="https://wa.me/6285727766888?text=Halo%20Carrot%20Academy,%20saya%20ingin%20daftar%20Event%20Nataru%202026." style="margin-top:auto;" target="_blank">
+      Daftar Event Nataru
+     </a>
+    </div>
+    <div class="art-card" style="display:flex; flex-direction:column;">
+     <span class="sticker-pill" style="margin-bottom:14px; width:fit-content;">
+      UPCOMING • 2027
+     </span>
+     <h3 style="font-size:1.45rem; margin-bottom:10px;">
+      Imlek &amp; Lebaran Creative Camp 2027
+     </h3>
+     <p style="font-size:0.9rem; color:#444; margin-bottom:18px;">
+      Rangkaian workshop tematik menyambut Tahun Baru Imlek 2027 dan program kreatif edisi libur Lebaran 2027 dengan proyek ilustrasi edisi spesial.
+     </p>
+     <a class="btn-art btn-white" href="https://wa.me/6285727766888?text=Halo%20Carrot%20Academy,%20tolong%20kabari%20jika%20pendaftaran%20Event%20Imlek%20/%20Lebaran%202027%20sudah%20dibuka." style="margin-top:auto;" target="_blank">
+      Ingatkan Saya via WA
+     </a>
+    </div>
+   </div>
+  </section>
+  <footer>
+   <div class="container">
+    <div class="footer-flex">
+     <div>
+      <div class="footer-badge">
+       <img alt="Carrot Academy" src="logo-Carrot-Academy-web-width-500.png"/>
+      </div>
+      <p>
+       Kursus ilustrasi dan seni rupa di Indonesia sejak 2008. Everybody can draw!
+      </p>
+     </div>
+     <div>
+      <h4 style="color:#fff; margin-bottom:12px;">
+       Kontak Resmi
+      </h4>
+      <p>
+       WhatsApp:
+       <a href="https://wa.me/6285727766888" target="_blank">
+        0857-2776-6888
+       </a>
+      </p>
+      <p style="margin-top:6px;">
+       Email:
+       <a href="mailto:info@carrotacademy.com">
+        info@carrotacademy.com
+       </a>
+      </p>
+     </div>
+     <div>
+      <h4 style="color:#fff; margin-bottom:12px;">
+       Alamat Studio
+      </h4>
+      <p>
+       Pertokoan Pulomas, Komplek Jl. Perintis Kemerdekaan No.4 Blok 1, RT.8/RW.8, Pulo Gadung, Jakarta Timur 13210
+      </p>
+     </div>
+    </div>
+    <p style="margin-top: 24px; font-size: 0.82rem; color: #94A3B8;">
+     © 2026 Carrot Academy (PT. Karoten Asia Pasifik).
+    </p>
+   </div>
+  </footer>
+  <script src="nav.js">
+  </script>
+ </body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Kontak &amp; Jadwalkan Trial Class — Carrot Academy
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet"/>
+  <link href="styles.css" rel="stylesheet"/>
+  <style>
+   .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-weight: 800; font-size: 0.86rem; margin-bottom: 6px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: var(--paper);
+    }
+  </style>
+ </head>
+ <body>
+  <header>
+   <div class="container nav-wrap">
+    <a class="logo-box" href="index.html">
+     <img alt="Carrot Academy" src="logo-Carrot-Academy-web-width-500.png"/>
+    </a>
+    <ul class="nav-menu">
+     <li>
+      <a href="program.html">
+       Program
+      </a>
+     </li>
+     <li class="nav-dropdown" id="karyaDropdown">
+      <button aria-expanded="false" class="nav-dropdown-btn" onclick="toggleNavDropdown('karyaDropdown', event)" type="button">
+       Karya Siswa
+       <span class="nav-dropdown-arrow">
+        ▼
+       </span>
+      </button>
+      <ul class="nav-dropdown-menu">
+       <li>
+        <a href="index.html#artwork" onclick="closeAllNavDropdowns()">
+         Artwork of The Month
+        </a>
+       </li>
+       <li>
+        <a href="index.html#portfolio" onclick="closeAllNavDropdowns()">
+         Portfolio Siswa
+        </a>
+       </li>
+       <li>
+        <a href="index.html#progress" onclick="closeAllNavDropdowns()">
+         Karya On Progress
+        </a>
+       </li>
+       <li>
+        <a href="alumni.html" onclick="closeAllNavDropdowns()">
+         Alumni &amp; Prestasi
+        </a>
+       </li>
+      </ul>
+     </li>
+     <li>
+      <a href="events.html">
+       Events
+      </a>
+     </li>
+     <li class="nav-dropdown" id="tentangDropdown">
+      <button aria-expanded="false" class="nav-dropdown-btn active-link" onclick="toggleNavDropdown('tentangDropdown', event)" type="button">
+       Tentang Kami
+       <span class="nav-dropdown-arrow">
+        ▼
+       </span>
+      </button>
+      <ul class="nav-dropdown-menu">
+       <li>
+        <a href="about.html" onclick="closeAllNavDropdowns()">
+         Profil &amp; Metodologi
+        </a>
+       </li>
+       <li>
+        <a href="mentors.html" onclick="closeAllNavDropdowns()">
+         Profil Pengajar (7 Mentor)
+        </a>
+       </li>
+       <li>
+        <a href="contact.html" onclick="closeAllNavDropdowns()">
+         Kontak &amp; Trial Class
+        </a>
+       </li>
+      </ul>
+     </li>
+    </ul>
+    <a class="btn-art" href="https://wa.me/6285727766888" target="_blank">
+     WhatsApp
+    </a>
+   </div>
+  </header>
+  <section class="page-hero">
+   <div class="container">
+    <span class="sticker-pill">
+     Studio Pulomas, Jakarta Timur
+    </span>
+    <h1>
+     Kontak &amp; Jadwalkan Trial Class
+    </h1>
+    <p>
+     Isi form singkat di bawah ini untuk langsung terhubung ke tim admin kami via WhatsApp, atau kunjungi studio Carrot Academy di Pulomas.
+    </p>
+   </div>
+  </section>
+  <section>
+   <div class="container grid-2">
+    <div class="art-card">
+     <h2 style="margin-bottom:14px;">
+      Form Booking Trial Class
+     </h2>
+     <form onsubmit="sendToWa(event)">
+      <div class="form-group">
+       <label for="fName">
+        Nama Calon Siswa / Orang Tua
+       </label>
+       <input id="fName" placeholder="Contoh: Ibu Rina / Budi" required="" type="text"/>
+      </div>
+      <div class="form-group">
+       <label for="fAge">
+        Usia Siswa
+       </label>
+       <input id="fAge" placeholder="Contoh: 12 tahun" required="" type="text"/>
+      </div>
+      <div class="form-group">
+       <label for="fProg">
+        Program yang Diminati
+       </label>
+       <select id="fProg">
+        <option value="Foundation Studio">
+         Short Course — Foundation Studio
+        </option>
+        <option value="Studio Class">
+         Short Course — Studio Class
+        </option>
+        <option value="Accelerated">
+         Short Course — Accelerated
+        </option>
+        <option value="Portfolio Track">
+         Short Course — Portfolio Track
+        </option>
+        <option value="Holiday Bootcamp">
+         Holiday Bootcamp
+        </option>
+       </select>
+      </div>
+      <div class="form-group">
+       <label for="fNote">
+        Catatan / Pertanyaan Tambahan
+       </label>
+       <textarea id="fNote" placeholder="Misal: ingin jadwal weekend atau tanya biaya kelas" rows="3"></textarea>
+      </div>
+      <button class="btn-art" style="width:100%;" type="submit">
+       Kirim Permintaan via WhatsApp →
+      </button>
+     </form>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:20px;">
+     <div class="art-card">
+      <h3 style="margin-bottom:10px;">
+       Informasi Kontak Resmi
+      </h3>
+      <p style="margin-bottom:8px;">
+       <strong>
+        WhatsApp:
+       </strong>
+       <a href="https://wa.me/6285727766888" style="color:var(--carrot); font-weight:800;" target="_blank">
+        0857-2776-6888
+       </a>
+      </p>
+      <p style="margin-bottom:8px;">
+       <strong>
+        Email:
+       </strong>
+       <a href="mailto:info@carrotacademy.com" style="color:var(--cobalt); font-weight:800;">
+        info@carrotacademy.com
+       </a>
+      </p>
+      <p style="font-size:0.9rem; color:#444;">
+       <strong>
+        Alamat Studio:
+       </strong>
+       Pertokoan Pulomas, Komplek Jl. Perintis Kemerdekaan No.4 Blok 1, RT.8/RW.8, Pulo Gadung, Kec. Pulo Gadung, Jakarta Timur 13210
+      </p>
+     </div>
+     <div class="art-card" style="padding:12px;">
+      <iframe height="260" loading="lazy" src="https://www.google.com/maps?q=Carrot+Academy+Pulomas+Jakarta+Timur&amp;output=embed" style="border:2px solid var(--ink); border-radius:10px; display:block;" title="Lokasi Carrot Academy Pulomas" width="100%">
+      </iframe>
+     </div>
+    </div>
+   </div>
+  </section>
+  <footer>
+   <div class="container">
+    <div class="footer-flex">
+     <div>
+      <div class="footer-badge">
+       <img alt="Carrot Academy" src="logo-Carrot-Academy-web-width-500.png"/>
+      </div>
+      <p>
+       Kursus ilustrasi dan seni rupa di Indonesia sejak 2008. Everybody can draw!
+      </p>
+     </div>
+     <div>
+      <h4 style="color:#fff; margin-bottom:12px;">
+       Kontak Resmi
+      </h4>
+      <p>
+       WhatsApp:
+       <a href="https://wa.me/6285727766888" target="_blank">
+        0857-2776-6888
+       </a>
+      </p>
+      <p style="margin-top:6px;">
+       Email:
+       <a href="mailto:info@carrotacademy.com">
+        info@carrotacademy.com
+       </a>
+      </p>
+     </div>
+     <div>
+      <h4 style="color:#fff; margin-bottom:12px;">
+       Alamat Studio
+      </h4>
+      <p>
+       Pertokoan Pulomas, Komplek Jl. Perintis Kemerdekaan No.4 Blok 1, RT.8/RW.8, Pulo Gadung, Jakarta Timur 13210
+      </p>
+     </div>
+    </div>
+    <p style="margin-top: 24px; font-size: 0.82rem; color: #94A3B8;">
+     © 2026 Carrot Academy (PT. Karoten Asia Pasifik).
+    </p>
+   </div>
+  </footer>
+  <script src="nav.js">
+  </script>
+  <script>
+   function sendToWa(e) {
+      e.preventDefault();
+      const name = document.getElementById('fName').value.trim();
+      const age = document.getElementById('fAge').value.trim();
+      const prog = document.getElementById('fProg').value;
+      const note = document.getElementById('fNote').value.trim();
+      const msg = `Halo Carrot Academy, saya ${name} ingin jadwalkan Trial Class.\n- Usia siswa: ${age}\n- Program: ${prog}${note ? '\n- Catatan: ' + note : ''}`;
+      window.open(`https://wa.me/6285727766888?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+  </script>
+ </body>
+</html>

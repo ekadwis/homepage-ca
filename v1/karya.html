@@ -1,17 +1,16 @@
 <!DOCTYPE html>
 <html lang="id">
-
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Artikel Karya Portfolio — Carrot Academy</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@700&display=swap"
-    rel="stylesheet">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Artikel Karya Portfolio — Carrot Academy
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet"/>
   <style>
-    :root {
+   :root {
       --paper: #FAF6EE;
       --paper-alt: #F2ECE0;
       --ink: #161616;
@@ -420,51 +419,65 @@
       }
     }
   </style>
-</head>
-
-<body>
+ </head>
+ <body>
   <header>
-    <div class="container nav-wrap">
-      <a href="index.html" class="logo-box">
-        <img src="logo-Carrot-Academy-web-width-500.png" alt="Carrot Academy">
-      </a>
-      <a href="index.html#portfolio" class="btn-art btn-white">← Kembali ke Portfolio</a>
-    </div>
+   <div class="container nav-wrap">
+    <a class="logo-box" href="index.html">
+     <img alt="Carrot Academy" src="logo-Carrot-Academy-web-width-500.png"/>
+    </a>
+    <a class="btn-art btn-white" href="index.html#portfolio">
+     ← Kembali ke Portfolio
+    </a>
+   </div>
   </header>
-
   <main class="article-wrap">
-    <div class="container">
-      <div class="breadcrumb">
-        <span style="font-size: 0.85rem; font-weight: 700; color: #555;">
-          <a href="index.html" style="color: var(--ink); text-decoration: none;">Beranda</a> /
-          <a href="index.html#portfolio" style="color: var(--ink); text-decoration: none;">Portfolio Siswa</a> /
-          <span id="crumbTitle">Detail Karya</span>
-        </span>
-      </div>
-
-      <article class="article-card" id="articleContainer"></article>
-
-      <section class="related-section" id="relatedSection">
-        <div class="related-head">
-          <span class="handwritten">Jelajahi karya lainnya!</span>
-          <h2 id="relatedHeading">Rekomendasi Karya Lainnya</h2>
-        </div>
-        <div class="related-grid" id="relatedGrid"></div>
-      </section>
+   <div class="container">
+    <div class="breadcrumb">
+     <span style="font-size: 0.85rem; font-weight: 700; color: #555;">
+      <a href="index.html" style="color: var(--ink); text-decoration: none;">
+       Beranda
+      </a>
+      /
+      <a href="index.html#portfolio" style="color: var(--ink); text-decoration: none;">
+       Portfolio Siswa
+      </a>
+      /
+      <span id="crumbTitle">
+       Detail Karya
+      </span>
+     </span>
     </div>
+    <article class="article-card" id="articleContainer">
+    </article>
+    <section class="related-section" id="relatedSection">
+     <div class="related-head">
+      <span class="handwritten">
+       Jelajahi karya lainnya!
+      </span>
+      <h2 id="relatedHeading">
+       Rekomendasi Karya Lainnya
+      </h2>
+     </div>
+     <div class="related-grid" id="relatedGrid">
+     </div>
+    </section>
+   </div>
   </main>
-
   <div class="lightbox-modal" id="artLightbox" onclick="closeLightbox()">
-    <div class="lightbox-card" onclick="event.stopPropagation()">
-      <button class="lightbox-close" onclick="closeLightbox()" aria-label="Tutup">&times;</button>
-      <img id="lbImg" src="" alt="Preview Full">
-      <p id="lbCaption" style="margin-top: 10px; font-weight: 700; font-size: 0.9rem;"></p>
-    </div>
+   <div class="lightbox-card" onclick="event.stopPropagation()">
+    <button aria-label="Tutup" class="lightbox-close" onclick="closeLightbox()">
+     ×
+    </button>
+    <img alt="Preview Full" id="lbImg" src=""/>
+    <p id="lbCaption" style="margin-top: 10px; font-weight: 700; font-size: 0.9rem;">
+    </p>
+   </div>
   </div>
-
-  <script src="data-karya.js"></script>
+  <script src="data-karya.js">
+  </script>
   <script>
-    const params = new URLSearchParams(window.location.search);
+   const params = new URLSearchParams(window.location.search);
     const id = params.get('id');
     const works = window.CARROT_PORTFOLIO || [];
     const work = works.find(w => w.id === id) || works[0];
@@ -474,87 +487,22 @@
       document.getElementById('crumbTitle').textContent = work.title;
 
       const galleryHtml = (work.gallery && work.gallery.length > 1) ? `
-        <div class="gallery-section">
-          <h3>Galeri & Detail Karya</h3>
-          <div class="gallery-grid">
-            ${work.gallery.map(g => `
-              <figure class="gallery-item" onclick="openLightbox('${g.src}', '${g.caption.replace(/'/g, "\\'")}')">
-                <img src="${g.src}" alt="${g.caption}">
-                <figcaption>${g.caption}</figcaption>
-              </figure>
-            `).join('')}
-          </div>
-        </div>
-      ` : '';
+        <div class="gallery-section"> <h3>Galeri & Detail Karya</h3> <div class="gallery-grid"> ${work.gallery.map(g => `
+              <figure class="gallery-item" onclick="openLightbox('${g.src}', '${g.caption.replace(/'/g, "\\'")}')"> <img src="${g.src}" alt="${g.caption}"> <figcaption>${g.caption}</figcaption> </figure> `).join('')}
+          </div> </div> ` : '';
 
       document.getElementById('articleContainer').innerHTML = `
-        <div class="badge-row">
-          <span class="pill" style="background: var(--cadmium);">${work.category}</span>
-          <span class="pill" style="background: var(--mint);">${work.purpose}</span>
-        </div>
-
-        <h1>${work.title}</h1>
-
-        <div class="meta-grid">
-          <div class="meta-item">
-            <span>Pembuat Karya</span>
-            <strong>${work.student}</strong>
-          </div>
-          <div class="meta-item">
-            <span>Program</span>
-            <strong>${work.program}</strong>
-          </div>
-          <div class="meta-item">
-            <span>Medium</span>
-            <strong>${work.medium}</strong>
-          </div>
-          <div class="meta-item">
-            <span>Tahun</span>
-            <strong>${work.year}</strong>
-          </div>
-        </div>
-
-        <div class="hero-artwork" onclick="openLightbox('${work.coverImage}', '${work.title.replace(/'/g, "\\'")} — ${work.student}')">
-          <img src="${work.coverImage}" alt="${work.title}">
-          <span class="zoom-badge">🔍 Klik untuk lihat versi penuh</span>
-        </div>
-
-        <div class="article-body">
-          <div class="prose">
-            <h2 style="font-size: 1.45rem; margin-bottom: 12px;">Cerita & Tujuan Pembuatan Karya</h2>
-            ${work.articleParagraphs.map(p => `<p>${p}</p>`).join('')}
-          </div>
-
-          <aside class="side-box">
-            <h3>Tentang Pembuat</h3>
-            <p style="font-size: 0.88rem; color: #444; margin-bottom: 16px;"><strong>${work.student}</strong> — ${work.studentBio}</p>
-
-            <h3>Fokus Skill yang Dilatih</h3>
-            <ul class="learning-list">
-              ${work.learningPoints.map(pt => `<li>✦ ${pt}</li>`).join('')}
-            </ul>
-
-            <a class="btn-art" style="width: 100%; margin-top: 18px;"
+        <div class="badge-row"> <span class="pill" style="background: var(--cadmium);">${work.category}</span> <span class="pill" style="background: var(--mint);">${work.purpose}</span> </div> <h1>${work.title}</h1> <div class="meta-grid"> <div class="meta-item"> <span>Pembuat Karya</span> <strong>${work.student}</strong> </div> <div class="meta-item"> <span>Program</span> <strong>${work.program}</strong> </div> <div class="meta-item"> <span>Medium</span> <strong>${work.medium}</strong> </div> <div class="meta-item"> <span>Tahun</span> <strong>${work.year}</strong> </div> </div> <div class="hero-artwork" onclick="openLightbox('${work.coverImage}', '${work.title.replace(/'/g, "\\'")} — ${work.student}')"> <img src="${work.coverImage}" alt="${work.title}"> <span class="zoom-badge">Klik untuk lihat versi penuh</span> </div> <div class="article-body"> <div class="prose"> <h2 style="font-size: 1.45rem; margin-bottom: 12px;">Cerita & Tujuan Pembuatan Karya</h2> ${work.articleParagraphs.map(p => `<p>${p}</p>`).join('')}
+          </div> <aside class="side-box"> <h3>Tentang Pembuat</h3> <p style="font-size: 0.88rem; color: #444; margin-bottom: 16px;"><strong>${work.student}</strong> — ${work.studentBio}</p> <h3>Fokus Skill yang Dilatih</h3> <ul class="learning-list"> ${work.learningPoints.map(pt => `<li>✦ ${pt}</li>`).join('')}
+            </ul> <a class="btn-art" style="width: 100%; margin-top: 18px;"
               href="https://wa.me/6285727766888?text=${encodeURIComponent('Halo Carrot Academy, saya tertarik dengan Program Portfolio Track seperti karya ' + work.title + '.')}"
-              target="_blank">Konsultasi Portfolio Track</a>
-          </aside>
-        </div>
-
-        ${galleryHtml}
+              target="_blank">Konsultasi Portfolio Track</a> </aside> </div> ${galleryHtml}
       `;
 
       const related = works.filter(w => w.student === work.student && w.id !== work.id);
       document.getElementById('relatedHeading').textContent = `Rekomendasi Karya Lainnya oleh ${work.student}`;
       document.getElementById('relatedGrid').innerHTML = related.map(r => `
-        <a class="related-card" href="karya.html?id=${encodeURIComponent(r.id)}">
-          <img src="${r.coverImage}" alt="${r.title}">
-          <div class="related-card-body">
-            <strong>${r.title}</strong>
-            <span>${r.medium} • ${r.year}</span>
-            <p style="font-size: 0.82rem; color: #444; margin-top: auto;">${r.purpose}</p>
-          </div>
-        </a>
-      `).join('');
+        <a class="related-card" href="karya.html?id=${encodeURIComponent(r.id)}"> <img src="${r.coverImage}" alt="${r.title}"> <div class="related-card-body"> <strong>${r.title}</strong> <span>${r.medium} • ${r.year}</span> <p style="font-size: 0.82rem; color: #444; margin-top: auto;">${r.purpose}</p> </div> </a> `).join('');
     }
 
     function openLightbox(src, caption) {
@@ -573,6 +521,5 @@
       if (e.key === 'Escape') closeLightbox();
     });
   </script>
-</body>
-
+ </body>
 </html>

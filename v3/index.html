@@ -798,24 +798,32 @@
             </a>
 
             <ul class="nav-items">
-                <li><a href="#program">Program</a></li>
+                <li><a href="program.html">Program</a></li>
                 <li class="nav-dropdown" id="karyaDropdown">
-                    <button type="button" class="nav-dropdown-btn" onclick="toggleNavDropdown(event)" aria-expanded="false">
+                    <button type="button" class="nav-dropdown-btn" onclick="toggleNavDropdown('karyaDropdown', event)" aria-expanded="false">
                         Karya Siswa <span class="nav-dropdown-arrow">▼</span>
                     </button>
                     <ul class="nav-dropdown-menu">
-                        <li><a href="#artwork" onclick="closeNavDropdown()">Artwork of The Month</a></li>
-                        <li><a href="#portfolio" onclick="closeNavDropdown()">Portfolio Siswa</a></li>
-                        <li><a href="#progress" onclick="closeNavDropdown()">Karya On Progress</a></li>
+                        <li><a href="#artwork" onclick="closeAllNavDropdowns()">Artwork of The Month</a></li>
+                        <li><a href="#portfolio" onclick="closeAllNavDropdowns()">Portfolio Siswa</a></li>
+                        <li><a href="#progress" onclick="closeAllNavDropdowns()">Karya On Progress</a></li>
+                        <li><a href="alumni.html" onclick="closeAllNavDropdowns()">Alumni &amp; Prestasi</a></li>
                     </ul>
                 </li>
-                <li><a href="#events">Events</a></li>
-                <li><a href="#studio">Tentang Kami</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li class="nav-dropdown" id="tentangDropdown">
+                    <button type="button" class="nav-dropdown-btn" onclick="toggleNavDropdown('tentangDropdown', event)" aria-expanded="false">
+                        Tentang Kami <span class="nav-dropdown-arrow">▼</span>
+                    </button>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="about.html" onclick="closeAllNavDropdowns()">Profil &amp; Metodologi</a></li>
+                        <li><a href="mentors.html" onclick="closeAllNavDropdowns()">Profil Pengajar (7 Mentor)</a></li>
+                        <li><a href="contact.html" onclick="closeAllNavDropdowns()">Kontak &amp; Trial Class</a></li>
+                    </ul>
+                </li>
             </ul>
 
-            <a class="btn-bold"
-                href="https://wa.me/6285727766888?text=Halo%20Carrot%20Academy,%20saya%20ingin%20tanya%20program%20belajar%20dan%20Trial%20Class."
-                target="_blank">WhatsApp 0857-2776-6888</a>
+            <a class="btn-bold" href="contact.html">Trial Class</a>
         </div>
     </header>
 
@@ -879,24 +887,22 @@
                         melihat fokus pembelajarannya:</p>
 
                     <div class="sc-tabs">
-                        <button class="sc-tab-btn active" onclick="selectTrack(0, this)">Foundation Studio</button>
-                        <button class="sc-tab-btn" onclick="selectTrack(1, this)">Studio Class</button>
-                        <button class="sc-tab-btn" onclick="selectTrack(2, this)">Accelerated</button>
+                        <button class="sc-tab-btn active" onclick="selectTrack(0, this)">Foundation (4–9 Th)</button>
+                        <button class="sc-tab-btn" onclick="selectTrack(1, this)">Studio Class (10+ Th)</button>
+                        <button class="sc-tab-btn" onclick="selectTrack(2, this)">Accelerated (10+ Th)</button>
                         <button class="sc-tab-btn" onclick="selectTrack(3, this)">Portfolio</button>
                     </div>
 
                     <div class="sc-detail-panel" id="trackPanel">
-                        <h4>Foundation Studio</h4>
-                        <p style="font-size:0.92rem; color:var(--dark);">Tahap awal untuk membangun kepekaan observasi,
-                            kontrol garis, bentuk dasar, proporsi, serta pengenalan berbagai media gambar tanpa syarat
-                            bakat sebelumnya.</p>
+                        <h4>Foundation (4–9 Tahun)</h4>
+                        <p style="font-size:0.92rem; color:var(--dark);">Kelas bilingual khusus anak-anak usia 4–9 tahun dengan metode fun learning dan teori menggambar sederhana sesuai tahapan usia, berlangsung 1x seminggu (@50 menit).</p>
                     </div>
 
                     <div class="all-tracks-mini">
-                        <div>✓ Foundation Studio</div>
-                        <div>✓ Studio Class</div>
-                        <div>✓ Accelerated</div>
-                        <div>✓ Portfolio</div>
+                        <div>✓ Foundation (4–9 Th)</div>
+                        <div>✓ Studio Class (10+ Th)</div>
+                        <div>✓ Accelerated (10+ Th)</div>
+                        <div>✓ Portfolio Track</div>
                     </div>
 
                     <a class="btn-bold" style="margin-top:auto;"
@@ -924,6 +930,10 @@
                         href="https://wa.me/6285727766888?text=Halo%20Carrot%20Academy,%20saya%20ingin%20tanya%20detail%20program%20Bootcamp."
                         target="_blank">Hubungi WhatsApp untuk Detail Bootcamp</a>
                 </div>
+            </div>
+
+            <div style="text-align:center; margin-top:28px;">
+                <a href="program.html" class="btn-bold btn-dark">Lihat Penjelasan Lengkap Semua Program →</a>
             </div>
         </div>
     </section>
@@ -1044,9 +1054,11 @@
             </div>
 
             <div class="filter-pills-v3">
-                <button class="filter-pill-v3 active" onclick="renderPortfolio('all', this)">Semua Siswa</button>
-                <button class="filter-pill-v3" onclick="renderPortfolio('Carmen Janice Lawadihardja', this)">Carmen Janice Lawadihardja</button>
-                <button class="filter-pill-v3" onclick="renderPortfolio('Micheline Phie', this)">Micheline Phie</button>
+                <button class="filter-pill-v3 active" onclick="renderPortfolio('all', this)">Semua Tahun</button>
+                <button class="filter-pill-v3" onclick="renderPortfolio('2026', this)">2026</button>
+                <button class="filter-pill-v3" onclick="renderPortfolio('2025', this)">2025</button>
+                <button class="filter-pill-v3" onclick="renderPortfolio('2024', this)">2024</button>
+                <button class="filter-pill-v3" onclick="renderPortfolio('2023', this)">2023</button>
             </div>
 
             <div class="portfolio-grid-v3" id="portfolioGrid"></div>
@@ -1061,7 +1073,7 @@
                     <span class="sec-label">Work In Progress</span>
                     <h2>Karya Siswa On Progress</h2>
                 </div>
-                <p style="max-width:440px; color:var(--muted); font-size:0.95rem;">Karya siswa yang sedang dalam tahap pengerjaan untuk target portofolio NAFA Animation. Klik gambar untuk melihat ukuran penuh.</p>
+                <p style="max-width:440px; color:var(--muted); font-size:0.95rem;">Cuplikan beberapa progres karya siswa-siswi Carrot Academy—baik dari kelas reguler maupun persiapan portofolio—yang sedang dikerjakan di studio. Klik gambar untuk melihat ukuran penuh.</p>
             </div>
 
             <div class="wip-grid-v3" id="wipGrid"></div>
@@ -1115,6 +1127,10 @@
                         target="_blank">Notify Me via WhatsApp</a>
                 </div>
             </div>
+
+            <div style="text-align:center; margin-top:32px;">
+                <a href="events.html" class="btn-bold">Lihat Semua Agenda &amp; Pameran Studio →</a>
+            </div>
         </div>
     </section>
 
@@ -1125,12 +1141,18 @@
                 <span class="sec-label">We Love Drawing</span>
                 <h2 style="font-size:2.3rem; margin-bottom:14px;">“Every artist was first an amateur.”</h2>
                 <p style="color:var(--muted);">Setiap siswa memiliki keunikan dan jalur berkembang yang berbeda. Di
-                    Carrot Academy, siswa dibimbing langsung oleh mentor praktisi dalam suasana studio yang suportif.
+                    Carrot Academy, siswa dibimbing langsung oleh 7 mentor praktisi dalam suasana studio yang suportif.
                 </p>
 
                 <div class="legal-strip">
                     <strong>PT. Karoten Asia Pasifik</strong> — Satuan Pendidikan Nonformal Resmi<br>
                     Izin Pendirian & Operasional LKP Nomor: <code>1/A.5a/31.75.02.1001.42.K-1.b/3/TM.08.18/e/2024</code>
+                </div>
+
+                <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;">
+                    <a href="about.html" class="btn-bold">Kenali Kami Lebih Dekat</a>
+                    <a href="mentors.html" class="btn-bold btn-dark">Profil 7 Pengajar</a>
+                    <a href="alumni.html" class="btn-bold btn-dark">Alumni &amp; Prestasi</a>
                 </div>
             </div>
 
@@ -1179,24 +1201,25 @@
         </div>
     </div>
 
+    <script src="nav.js"></script>
     <script src="data-karya.js"></script>
     <script>
         const tracks = [
             {
-                title: "Foundation Studio",
-                desc: "Tahap awal untuk membangun kepekaan observasi, kontrol garis, bentuk dasar, proporsi, serta pengenalan berbagai media gambar tanpa syarat bakat sebelumnya."
+                title: "Foundation (4–9 Tahun)",
+                desc: "Kelas bilingual khusus anak-anak usia 4–9 tahun dengan metode fun learning dan teori menggambar sederhana sesuai tahapan usia, berlangsung 1x seminggu (@50 menit)."
             },
             {
-                title: "Studio Class",
-                desc: "Penguatan teknik ilustrasi lanjutan meliputi anatomi, pencahayaan, perspektif, pewarnaan digital maupun tradisional, serta komposisi visual."
+                title: "Studio Class (10+ Tahun)",
+                desc: "Kelas berjenjang dengan fokus Compound Training menyeluruh untuk usia 10+ tahun, dimulai dari Drawing Studio Level 1–4 lalu lanjut ke Advanced, Painting, atau Digital Studio (2x seminggu @50 menit)."
             },
             {
-                title: "Accelerated",
-                desc: "Program percepatan terstruktur bagi siswa yang memiliki komitmen waktu lebih tinggi untuk menguasai fondasi hingga teknik ilustrasi dalam durasi lebih ringkas."
+                title: "Jalur Accelerated (10+ Tahun)",
+                desc: "Opsi loncat modul bagi siswa usia 10+ tahun yang ingin langsung fokus ke media pilihan (Drawing, Painting, atau Digital) dengan intensitas minimal 2x seminggu (@50 menit)."
             },
             {
                 title: "Portfolio",
-                desc: "Pendampingan kurasi dan produksi karya orisinal berstandar profesional untuk kebutuhan seleksi perguruan tinggi seni, kompetisi, maupun kesiapan karier."
+                desc: "Asistensi pembuatan karya akhir portofolio dengan personalized monitoring dari tahap riset, explore artist, planning, hingga karya final."
             }
         ];
 
@@ -1230,14 +1253,14 @@
             );
         }
 
-        function renderPortfolio(studentFilter, btn) {
+        function renderPortfolio(yearFilter, btn) {
             if (btn) {
                 document.querySelectorAll('.filter-pill-v3').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
             }
             const grid = document.getElementById('portfolioGrid');
             const items = (window.CARROT_PORTFOLIO || []).filter(item =>
-                studentFilter === 'all' || item.student === studentFilter
+                yearFilter === 'all' || item.year === yearFilter
             );
             grid.innerHTML = items.map(item => `
                 <a class="portfolio-card-v3" href="karya.html?id=${encodeURIComponent(item.id)}">
@@ -1268,33 +1291,6 @@
                 </article>
             `).join('');
         }
-
-        function toggleNavDropdown(e) {
-            e.stopPropagation();
-            const dd = document.getElementById('karyaDropdown');
-            const isOpen = dd.classList.toggle('open');
-            dd.querySelector('.nav-dropdown-btn').setAttribute('aria-expanded', isOpen);
-        }
-
-        function closeNavDropdown() {
-            const dd = document.getElementById('karyaDropdown');
-            if (dd) {
-                dd.classList.remove('open');
-                dd.querySelector('.nav-dropdown-btn').setAttribute('aria-expanded', 'false');
-            }
-        }
-
-        document.addEventListener('click', function (e) {
-            const dd = document.getElementById('karyaDropdown');
-            if (dd && !dd.contains(e.target)) closeNavDropdown();
-        });
-
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape') {
-                closeLightbox();
-                closeNavDropdown();
-            }
-        });
 
         renderPortfolio('all');
         renderWip();

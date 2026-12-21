@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tentang Kami &amp; Metodologi — Carrot Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header>
+    <div class="container nav-bar">
+      <a href="index.html" class="brand"><img src="logo-Carrot-Academy-web-width-500.png" alt="Carrot Academy" /></a>
+      <ul class="nav-links">
+        <li><a href="program.html">Program</a></li>
+        <li class="nav-dropdown" id="karyaDropdown">
+          <button type="button" class="nav-dropdown-btn" onclick="toggleNavDropdown('karyaDropdown', event)" aria-expanded="false">
+            Karya Siswa <span class="nav-dropdown-arrow">▼</span>
+          </button>
+          <ul class="nav-dropdown-menu">
+            <li><a href="index.html#artwork" onclick="closeAllNavDropdowns()">Artwork of The Month</a></li>
+            <li><a href="index.html#portfolio" onclick="closeAllNavDropdowns()">Portfolio Siswa</a></li>
+            <li><a href="index.html#progress" onclick="closeAllNavDropdowns()">Karya On Progress</a></li>
+            <li><a href="alumni.html" onclick="closeAllNavDropdowns()">Alumni &amp; Prestasi</a></li>
+          </ul>
+        </li>
+        <li><a href="events.html">Events</a></li>
+        <li class="nav-dropdown" id="tentangDropdown">
+          <button type="button" class="nav-dropdown-btn active-link" onclick="toggleNavDropdown('tentangDropdown', event)" aria-expanded="false">
+            Tentang Kami <span class="nav-dropdown-arrow">▼</span>
+          </button>
+          <ul class="nav-dropdown-menu">
+            <li><a href="about.html" onclick="closeAllNavDropdowns()">Profil &amp; Metodologi</a></li>
+            <li><a href="mentors.html" onclick="closeAllNavDropdowns()">Profil Pengajar (7 Mentor)</a></li>
+            <li><a href="contact.html" onclick="closeAllNavDropdowns()">Kontak &amp; Trial Class</a></li>
+          </ul>
+        </li>
+      </ul>
+      <a class="btn-editorial" href="contact.html">Trial Class</a>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="kicker">Institusi • Est. 2008</span>
+      <h1>“Everybody Can Draw” — Kreativitas adalah Keunggulan Manusia.</h1>
+      <p>Berdiri sejak 2008 di Jakarta, Carrot Academy adalah lembaga kursus ilustrasi dan seni rupa nonformal yang telah membina lebih dari 10.000 alumni kreatif dari berbagai kelompok usia.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container grid-2" style="align-items: center;">
+      <div>
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80"
+          alt="Suasana Studio Carrot Academy"
+          style="width:100%; border:1px solid var(--hairline); display:block;" />
+      </div>
+      <div>
+        <span class="kicker">Misi Kami • We Love Drawing</span>
+        <h2 style="font-size:2.3rem; margin-bottom:14px;">Mengapa Belajar Menggambar di Era AI?</h2>
+        <p style="color:var(--muted); margin-bottom:14px;">Teknologi kecerdasan buatan dapat menghasilkan gambar dalam hitungan detik, tetapi kemampuan mengamati, berpikir konseptual, menyusun cerita visual, dan mengekspresikan ide orisinal tetap menjadi kekuatan utama manusia.</p>
+        <p style="color:var(--muted); margin-bottom:24px;">Di Carrot Academy, kami percaya setiap siswa memiliki keunikan dan ritme bertumbuh yang tidak dapat dibandingkan satu sama lain—tanpa syarat bakat dari lahir.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:12px;">
+          <a href="mentors.html" class="btn-editorial">Kenali 7 Pengajar Kami</a>
+          <a href="program.html" class="btn-editorial btn-ghost">Eksplorasi Kurikulum</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt-band">
+    <div class="container">
+      <div class="sec-head-split">
+        <div>
+          <span class="kicker">Metodologi Studio</span>
+          <h2>4 Pilar Pendekatan Belajar</h2>
+        </div>
+        <p>Silabus disusun sistematis agar pemula sekalipun dapat berkembang terarah menuju karya orisinal.</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="atelier-card">
+          <span class="kicker">01</span>
+          <h3 style="font-size:1.4rem; margin-bottom:8px;">Observasi Bertahap</h3>
+          <p style="font-size:0.88rem; color:var(--muted);">Melatih kepekaan mata terhadap garis, bentuk dasar, proporsi, cahaya, dan perspektif sebelum masuk ke gaya personal.</p>
+        </div>
+        <div class="atelier-card">
+          <span class="kicker">02</span>
+          <h3 style="font-size:1.4rem; margin-bottom:8px;">Eksplorasi Multi-Media</h3>
+          <p style="font-size:0.88rem; color:var(--muted);">Siswa mencoba pensil, cat air, akrilik, clay 3D, hingga ilustrasi digital agar menemukan medium terbaiknya.</p>
+        </div>
+        <div class="atelier-card">
+          <span class="kicker">03</span>
+          <h3 style="font-size:1.4rem; margin-bottom:8px;">Mentoring Personal</h3>
+          <p style="font-size:0.88rem; color:var(--muted);">Didampingi langsung oleh 7 mentor praktisi dengan umpan balik personal sesuai target dan minat masing-masing siswa.</p>
+        </div>
+        <div class="atelier-card">
+          <span class="kicker">04</span>
+          <h3 style="font-size:1.4rem; margin-bottom:8px;">Berbasis Karya Nyata</h3>
+          <p style="font-size:0.88rem; color:var(--muted);">Setiap jenjang menghasilkan proyek karya nyata, pameran studio, hingga portofolio siap daftar kuliah seni internasional.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="atelier-card" style="background: var(--stone);">
+        <span class="kicker">Legalitas &amp; Akreditasi Lembaga</span>
+        <h3 style="font-size:1.75rem; margin-bottom:10px;">PT. Karoten Asia Pasifik</h3>
+        <p style="color:var(--muted); margin-bottom:10px;">Satuan Pendidikan Nonformal Resmi dengan Izin Pendirian dan Izin Operasional Lembaga Kursus Pelatihan (LKP) Nomor:</p>
+        <code style="color:var(--terracotta-dark); font-size:0.95rem;">1/A.5a/31.75.02.1001.42.K-1.b/3/TM.08.18/e/2024</code>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-cols">
+        <div>
+          <div class="footer-logo-wrap"><img src="logo-Carrot-Academy-web-width-500.png" alt="Carrot Academy" /></div>
+          <p style="font-size:0.9rem;">Lembaga kursus ilustrasi dan seni rupa di Indonesia sejak 2008.</p>
+        </div>
+        <div>
+          <h4>Kontak Resmi</h4>
+          <p style="font-size:0.9rem;">WhatsApp: <a href="https://wa.me/6285727766888" target="_blank">0857-2776-6888</a></p>
+          <p style="font-size:0.9rem; margin-top:6px;">Email: <a href="mailto:info@carrotacademy.com">info@carrotacademy.com</a></p>
+        </div>
+        <div>
+          <h4>Studio Jakarta</h4>
+          <p style="font-size:0.9rem;">Pertokoan Pulomas, Komplek Jl. Perintis Kemerdekaan No.4 Blok 1, RT.8/RW.8, Pulo Gadung, Jakarta Timur 13210</p>
+        </div>
+      </div>
+      <p style="margin-top: 28px; font-size: 0.8rem; color: #8C857B;">© 2026 Carrot Academy — PT. Karoten Asia Pasifik.</p>
+    </div>
+  </footer>
+  <script src="nav.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Program Belajar &amp; Kurikulum — Carrot Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .prog-detail-card {
+      background: var(--white);
+      border: 2.5px solid var(--ink);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 7px 7px 0 var(--ink);
+      margin-bottom: 28px;
+    }
+
+    .prog-detail-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.95fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .prog-meta-box {
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .prog-meta-box h4 {
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+
+    .prog-meta-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .prog-meta-list li {
+      background: var(--white);
+      border: 1.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+    }
+
+    .prog-meta-list strong {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--carrot);
+      margin-bottom: 2px;
+    }
+
+    .step-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    .step-chip {
+      background: var(--paper-alt);
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .compare-table-wrap {
+      overflow-x: auto;
+      background: var(--white);
+      border: 2.5px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1.5px solid #e5dfd3;
+    }
+
+    .compare-table th {
+      background: var(--cadmium);
+      font-family: 'Space Grotesk', sans-serif;
+      border-bottom: 2.5px solid var(--ink);
+    }
+
+    .compare-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    @media (max-width: 860px) {
+      .prog-detail-grid {
+        grid-template-columns: 1fr;
+      }
+      .prog-detail-card {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a class="logo-box" href="index.html">
+        <img alt="Carrot Academy" src="logo-Carrot-Academy-web-width-500.png" />
+      </a>
+      <ul class="nav-menu">
+        <li><a class="active-link" href="program.html">Program</a></li>
+        <li class="nav-dropdown" id="karyaDropdown">
+          <button aria-expanded="false" class="nav-dropdown-btn" onclick="toggleNavDropdown('karyaDropdown', event)" type="button">
+            Karya Siswa <span class="nav-dropdown-arrow">▼</span>
+          </button>
+          <ul class="nav-dropdown-menu">
+            <li><a href="index.html#artwork" onclick="closeAllNavDropdowns()">Artwork of The Month</a></li>
+            <li><a href="index.html#portfolio" onclick="closeAllNavDropdowns()">Portfolio Siswa</a></li>
+            <li><a href="index.html#progress" onclick="closeAllNavDropdowns()">Karya On Progress</a></li>
+            <li><a href="alumni.html" onclick="closeAllNavDropdowns()">Alumni &amp; Prestasi</a></li>
+          </ul>
+        </li>
+        <li><a href="events.html">Events</a></li>
+        <li class="nav-dropdown" id="tentangDropdown">
+          <button aria-expanded="false" class="nav-dropdown-btn" onclick="toggleNavDropdown('tentangDropdown', event)" type="button">
+            Tentang Kami <span class="nav-dropdown-arrow">▼</span>
+          </button>
+          <ul class="nav-dropdown-menu">
+            <li><a href="about.html" onclick="closeAllNavDropdowns()">Profil &amp; Metodologi</a></li>
+            <li><a href="mentors.html" onclick="closeAllNavDropdowns()">Profil Pengajar (7 Mentor)</a></li>
+            <li><a href="contact.html" onclick="closeAllNavDropdowns()">Kontak &amp; Trial Class</a></li>
+          </ul>
+        </li>
+      </ul>
+      <a class="btn-art" href="contact.html">Trial Class</a>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="sticker-pill">Program Belajar Carrot Academy • Fleksibel &amp; Terstruktur</span>
+      <h1>Penjelasan Lengkap Program Belajar</h1>
+      <p>Program pelatihan terstruktur yang berfokus pada eksplorasi keterampilan ilustrasi dan seni rupa dengan waktu yang fleksibel dan dapat dimulai kapan saja. Konsultasikan jalur yang paling sesuai langsung dengan tim kami.</p>
+    </div>
+  </section>
+
+  <!-- SISTEM STUDIO (FILOSOFI PEMBELAJARAN) -->
+  <section>
+    <div class="container">
+      <div class="art-card" style="background: #FFF9EB; margin-bottom: 40px;">
+        <span class="handwritten">Bagaimana cara belajar di Carrot Academy?</span>
+        <h2 style="font-size: 1.9rem; margin: 6px 0 12px;">Mengenal Sistem Studio (Compound Training)</h2>
+        <p style="margin-bottom: 12px;">Dalam kelas sistem studio, siswa mempelajari kemampuan dan wawasan menggambar secara utuh dan menyeluruh. Pembelajaran tidak terpaku pada satu kemampuan atau target semata, melainkan melalui eksplorasi tematik untuk memperkaya <em>visual library</em> sekaligus melatih konsistensi siswa.</p>
+        <p style="margin-bottom: 14px;">Target akhir, proses pembuatan, dan riset referensi sudah diarahkan dan dibantu oleh mentor, sehingga siswa dapat berfokus penuh dalam membangun keterampilan serta pengetahuannya.</p>
+        <div class="step-chips">
+          <span class="step-chip">Human Figure</span>
+          <span class="step-chip">Construction</span>
+          <span class="step-chip">Analytical Drawing</span>
+          <span class="step-chip">Anatomy</span>
+          <span class="step-chip">Imaginative Drawing</span>
+          <span class="step-chip">Creature Design</span>
+        </div>
+      </div>
+
+      <!-- FILTER / NAVIGASI CEPAT PROGRAM -->
+      <div class="filter-pills">
+        <button class="filter-pill active" onclick="filterProgram('all', this)">Semua Program</button>
+        <button class="filter-pill" onclick="filterProgram('foundation', this)">Foundation (4–9 Th)</button>
+        <button class="filter-pill" onclick="filterProgram('studio', this)">Studio Class</button>
+        <button class="filter-pill" onclick="filterProgram('accelerated', this)">Jalur Accelerated</button>
+        <button class="filter-pill" onclick="filterProgram('portfolio', this)">Portfolio</button>
+        <button class="filter-pill" onclick="filterProgram('bootcamp', this)">Holiday Bootcamp</button>
+      </div>
+
+      <!-- 1. FOUNDATION -->
+      <article class="prog-detail-card" data-prog="foundation" id="foundation">
+        <div class="prog-detail-grid">
+          <div>
+            <span class="sticker-pill" style="margin-bottom: 12px;">01 • ANAK USIA 4–9 TAHUN</span>
+            <h2 style="font-size: 1.85rem; margin-bottom: 12px;">Short Course — Foundation</h2>
+            <p style="margin-bottom: 12px;">Kelas Short Course Foundation dibuka khusus untuk kategori anak-anak usia 4–9 tahun dengan pengantar bahasa <strong>bilingual</strong> (Indonesia &amp; Inggris).</p>
+            <p style="margin-bottom: 12px;">Siswa belajar menggunakan metode <em>fun learning</em> dengan penerapan teori menggambar sederhana yang disesuaikan dengan tahapan perkembangan usia anak.</p>
+            <p>Setiap hasil karya yang dibuat selama di kelas diharapkan menjadi motivasi positif agar anak semakin aktif dan percaya diri dalam mengembangkan bakat serta minat menggambarnya.</p>
+          </div>
+          <aside class="prog-meta-box">
+            <h4>Ringkasan Kelas Foundation</h4>
+            <ul class="prog-meta-list">
+              <li><strong>Kategori Usia</strong>Anak-anak usia 4–9 tahun</li>
+              <li><strong>Jadwal &amp; Durasi</strong>1x seminggu • @50 menit per sesi</li>
+              <li><strong>Bahasa Pengantar</strong>Bilingual (Indonesia &amp; Inggris)</li>
+              <li><strong>Fokus Utama</strong>Fun learning, teori dasar sesuai usia, membangun minat</li>
+            </ul>
+            <a class="btn-art btn-yellow" style="width: 100%;" href="contact.html">Jadwalkan Trial Foundation</a>
+          </aside>
+        </div>
+      </article>
+
+      <!-- 2. STUDIO CLASS -->
+      <article class="prog-detail-card" data-prog="studio" id="studio">
+        <div class="prog-detail-grid">
+          <div>
+            <span class="sticker-pill" style="background: var(--mint); margin-bottom: 12px;">02 • USIA 10+ TAHUN • BERJENJANG</span>
+            <h2 style="font-size: 1.85rem; margin-bottom: 12px;">Short Course — Studio Class</h2>
+            <p style="margin-bottom: 12px;">Kelas berjenjang untuk siswa usia <strong>10 tahun ke atas</strong> (remaja hingga dewasa) yang berfokus pada <em>Compound Training</em>, di mana siswa mengeksplorasi dan memperdalam kemampuan menggambar melalui studi kasus yang menyeluruh—cocok bagi yang ingin belajar terstruktur mulai dari dasar.</p>
+            <p style="margin-bottom: 12px;">Pembelajaran selalu dimulai dari <strong>Drawing Studio (Level 1–4)</strong> untuk membangun fondasi yang kokoh. Setelah menyelesaikan fondasi, siswa dapat melanjutkan ke tingkat <em>Advanced Drawing Studio</em> atau berpindah ke studio media lain seperti <strong>Painting Studio</strong> maupun <strong>Digital Studio</strong>.</p>
+            <div class="step-chips">
+              <span class="step-chip">Drawing Studio Lv 1–4</span>
+              <span class="step-chip">Advanced Drawing</span>
+              <span class="step-chip">Painting Studio</span>
+              <span class="step-chip">Digital Studio</span>
+            </div>
+          </div>
+          <aside class="prog-meta-box">
+            <h4>Ringkasan Studio Class</h4>
+            <ul class="prog-meta-list">
+              <li><strong>Kategori Usia</strong>10 tahun ke atas (remaja &amp; dewasa)</li>
+              <li><strong>Jadwal &amp; Durasi</strong>2x seminggu • @50 menit per sesi</li>
+              <li><strong>Waktu Mulai</strong>Fleksibel, dapat dimulai kapan saja</li>
+              <li><strong>Alur Belajar</strong>Mulai dari Drawing Studio Lv 1–4 → lanjut Advanced / Painting / Digital</li>
+              <li><strong>Cocok Untuk</strong>Siswa usia 10+ tahun yang ingin mendalami dunia gambar dari dasar</li>
+            </ul>
+            <a class="btn-art" style="width: 100%;" href="contact.html">Konsultasi Studio Class</a>
+          </aside>
+        </div>
+      </article>
+
+      <!-- 3. JALUR ACCELERATED -->
+      <article class="prog-detail-card" data-prog="accelerated" id="accelerated">
+        <div class="prog-detail-grid">
+          <div>
+            <span class="sticker-pill" style="background: var(--coral); color: #fff; margin-bottom: 12px;">03 • USIA 10+ TAHUN • LONCAT MODUL</span>
+            <h2 style="font-size: 1.85rem; margin-bottom: 12px;">Short Course — Jalur Accelerated</h2>
+            <p style="margin-bottom: 12px;">Jalur Accelerated dibuka untuk siswa usia <strong>10 tahun ke atas</strong> yang ingin mengikuti kelas dengan opsi <strong>loncat modul</strong>—misalnya karena memiliki target akhir di media tertentu dan tidak ingin memulai dari modul Drawing dasar, melainkan langsung fokus ke media pilihan (seperti <strong>Drawing</strong>, <strong>Painting</strong>, atau <strong>Digital</strong>).</p>
+            <p>Program ini memberi keleluasaan bagi siswa yang sudah memiliki dasar atau tujuan medium yang spesifik agar bisa langsung melangkah ke materi yang dibutuhkan dengan intensitas pertemuan yang lebih fleksibel.</p>
+          </div>
+          <aside class="prog-meta-box">
+            <h4>Ringkasan Jalur Accelerated</h4>
+            <ul class="prog-meta-list">
+              <li><strong>Kategori Usia</strong>10 tahun ke atas (untuk usia 4–9 tahun masuk Foundation)</li>
+              <li><strong>Jadwal &amp; Durasi</strong>Minimal 2x seminggu atau lebih • @50 menit</li>
+              <li><strong>Pilihan Media Fokus</strong>Drawing / Painting / Digital</li>
+              <li><strong>Keunggulan</strong>Bisa loncat modul langsung ke media target</li>
+            </ul>
+            <a class="btn-art btn-yellow" style="width: 100%;" href="contact.html">Konsultasi Jalur Accelerated</a>
+          </aside>
+        </div>
+      </article>
+
+      <!-- 4. PORTFOLIO -->
+      <article class="prog-detail-card" data-prog="portfolio" id="portfolio">
+        <div class="prog-detail-grid">
+          <div>
+            <span class="sticker-pill" style="background: #E2E8F0; margin-bottom: 12px;">04 • ASISTENSI KARYA AKHIR &amp; KULIAH SENI</span>
+            <h2 style="font-size: 1.85rem; margin-bottom: 12px;">Short Course — Portfolio</h2>
+            <p style="margin-bottom: 12px;">Program yang berfokus pada asistensi dan pendampingan pembuatan karya-karya yang dibutuhkan untuk menyusun portofolio (misalnya untuk pendaftaran kampus seni seperti LASALLE, NAFA, kompetisi, maupun target karya personal).</p>
+            <p style="margin-bottom: 12px;">Berbeda dengan Studio Class yang menonjolkan eksplorasi keterampilan menyeluruh, kelas Portfolio lebih berfokus pada materi-materi yang mendukung pengerjaan target karya akhir dengan <em>personalized monitoring</em> dari mentor.</p>
+            <p style="margin-bottom: 12px;">Siswa diajak memahami proses penciptaan karya secara utuh dari awal hingga akhir:</p>
+            <div class="step-chips">
+              <span class="step-chip">1. Riset Konsep</span>
+              <span class="step-chip">2. Explore Artist</span>
+              <span class="step-chip">3. Target Akhir</span>
+              <span class="step-chip">4. Planning Karya</span>
+              <span class="step-chip">5. Proses Pembuatan</span>
+              <span class="step-chip">6. Karya Akhir Personal</span>
+            </div>
+          </div>
+          <aside class="prog-meta-box">
+            <h4>Ringkasan Kelas Portfolio</h4>
+            <ul class="prog-meta-list">
+              <li><strong>Fokus Utama</strong>Asistensi &amp; pembuatan karya akhir untuk portofolio</li>
+              <li><strong>Pendampingan</strong>Personalized monitoring dari tahap riset hingga finishing</li>
+              <li><strong>Contoh Target</strong>LASALLE, NAFA, DKV/Animasi, Lomba Internasional</li>
+              <li><strong>Lihat Contoh</strong><a href="index.html#portfolio" style="color: var(--cobalt); font-weight: 800;">Buka Galeri Portfolio Siswa →</a></li>
+            </ul>
+            <a class="btn-art" style="width: 100%;" href="contact.html">Konsultasi Portfolio Track</a>
+          </aside>
+        </div>
+      </article>
+
+      <!-- 5. HOLIDAY BOOTCAMP -->
+      <article class="prog-detail-card" data-prog="bootcamp" id="bootcamp">
+        <div class="prog-detail-grid">
+          <div>
+            <span class="sticker-pill" style="background: var(--cadmium); margin-bottom: 12px;">05 • TEMATIK &amp; LIBURAN SEKOLAH</span>
+            <h2 style="font-size: 1.85rem; margin-bottom: 12px;">Holiday Bootcamp</h2>
+            <p style="margin-bottom: 12px;">Program kelas singkat berjadwal khusus saat momen liburan sekolah (seperti Libur Nataru, Imlek, dan Lebaran) dengan materi tematik yang fokus dan proyek karya langsung selesai dalam beberapa pertemuan.</p>
+            <p>Terbuka untuk pemula maupun siswa aktif yang ingin mencoba medium baru seperti <em>Character Design</em>, <em>Digital Illustration</em>, <em>Comic</em>, maupun <em>Creative Crafting</em>.</p>
+          </div>
+          <aside class="prog-meta-box">
+            <h4>Ringkasan Bootcamp</h4>
+            <ul class="prog-meta-list">
+              <li><strong>Periode</strong>Edisi Liburan Sekolah (Nataru, Imlek, Lebaran)</li>
+              <li><strong>Topik Fokus</strong>Character Design, Digital Art, Comic, Crafting</li>
+              <li><strong>Target</strong>Proyek karya selesai dalam 1 rangkaian sesi</li>
+            </ul>
+            <a class="btn-art btn-white" style="width: 100%;" href="events.html">Lihat Jadwal Event &amp; Bootcamp →</a>
+          </aside>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- TABEL RINGKAS PERBANDINGAN -->
+  <section class="alt-band">
+    <div class="container">
+      <div class="sec-title-wrap">
+        <span class="handwritten">Biar makin gampang memilih!</span>
+        <h2>Perbandingan Singkat Program</h2>
+      </div>
+
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Program</th>
+              <th>Fokus Pembelajaran</th>
+              <th>Jadwal &amp; Durasi</th>
+              <th>Paling Cocok Untuk</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Short Course — Foundation</strong></td>
+              <td>Fun learning, teori dasar sesuai usia, pengantar bilingual</td>
+              <td>1x seminggu (@50 menit)</td>
+              <td>Anak usia 4–9 tahun yang mulai menumbuhkan minat gambar</td>
+            </tr>
+            <tr>
+              <td><strong>Short Course — Studio Class</strong></td>
+              <td>Compound Training menyeluruh dari Drawing Studio Lv 1–4 ke Painting / Digital</td>
+              <td>2x seminggu (@50 menit)</td>
+              <td>Usia 10+ tahun (remaja &amp; dewasa) yang ingin mendalami skill dari dasar</td>
+            </tr>
+            <tr>
+              <td><strong>Jalur Accelerated</strong></td>
+              <td>Loncat modul &amp; langsung fokus pada media pilihan (Drawing / Painting / Digital)</td>
+              <td>Min. 2x seminggu (@50 menit)</td>
+              <td>Usia 10+ tahun dengan target media spesifik tanpa mulai dari modul dasar</td>
+            </tr>
+            <tr>
+              <td><strong>Short Course — Portfolio</strong></td>
+              <td>Asistensi karya akhir (riset, explore artist, planning, hingga karya final)</td>
+              <td>Personalized monitoring</td>
+              <td>Persiapan portofolio kuliah seni, kompetisi, atau proyek personal</td>
+            </tr>
+            <tr>
+              <td><strong>Holiday Bootcamp</strong></td>
+              <td>Proyek tematik singkat selesai dalam beberapa sesi</td>
+              <td>Edisi liburan sekolah</td>
+              <td>Mengisi waktu libur sambil menghasilkan karya tematik seru</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-flex">
+        <div>
+          <div class="footer-badge">
+            <img alt="Carrot Academy" src="logo-Carrot-Academy-web-width-500.png" />
+          </div>
+          <p>Kursus ilustrasi dan seni rupa di Indonesia sejak 2008. Everybody can draw!</p>
+        </div>
+        <div>
+          <h4 style="color:#fff; margin-bottom:12px;">Kontak Resmi</h4>
+          <p>WhatsApp: <a href="https://wa.me/6285727766888" target="_blank">0857-2776-6888</a></p>
+          <p style="margin-top:6px;">Email: <a href="mailto:info@carrotacademy.com">info@carrotacademy.com</a></p>
+        </div>
+        <div>
+          <h4 style="color:#fff; margin-bottom:12px;">Alamat Studio</h4>
+          <p>Pertokoan Pulomas, Komplek Jl. Perintis Kemerdekaan No.4 Blok 1, RT.8/RW.8, Pulo Gadung, Jakarta Timur 13210</p>
+        </div>
+      </div>
+      <p style="margin-top: 24px; font-size: 0.82rem; color: #94A3B8;">© 2026 Carrot Academy (PT. Karoten Asia Pasifik).</p>
+    </div>
+  </footer>
+
+  <script src="nav.js"></script>
+  <script>
+    function filterProgram(key, btn) {
+      document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.prog-detail-card').forEach(card => {
+        if (key === 'all' || card.getAttribute('data-prog') === key) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+
+</html>

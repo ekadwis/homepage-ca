@@ -746,24 +746,32 @@
       </a>
 
       <ul class="nav-links">
-        <li><a href="#program">Program</a></li>
+        <li><a href="program.html">Program</a></li>
         <li class="nav-dropdown" id="karyaDropdown">
-          <button type="button" class="nav-dropdown-btn" onclick="toggleNavDropdown(event)" aria-expanded="false">
+          <button type="button" class="nav-dropdown-btn" onclick="toggleNavDropdown('karyaDropdown', event)" aria-expanded="false">
             Karya Siswa <span class="nav-dropdown-arrow">▼</span>
           </button>
           <ul class="nav-dropdown-menu">
-            <li><a href="#artwork" onclick="closeNavDropdown()">Artwork of The Month</a></li>
-            <li><a href="#portfolio" onclick="closeNavDropdown()">Portfolio Siswa</a></li>
-            <li><a href="#progress" onclick="closeNavDropdown()">Karya On Progress</a></li>
+            <li><a href="#artwork" onclick="closeAllNavDropdowns()">Artwork of The Month</a></li>
+            <li><a href="#portfolio" onclick="closeAllNavDropdowns()">Portfolio Siswa</a></li>
+            <li><a href="#progress" onclick="closeAllNavDropdowns()">Karya On Progress</a></li>
+            <li><a href="alumni.html" onclick="closeAllNavDropdowns()">Alumni & Prestasi</a></li>
           </ul>
         </li>
-        <li><a href="#events">Events</a></li>
-        <li><a href="#filosofi">Institusi</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li class="nav-dropdown" id="tentangDropdown">
+          <button type="button" class="nav-dropdown-btn" onclick="toggleNavDropdown('tentangDropdown', event)" aria-expanded="false">
+            Tentang Kami <span class="nav-dropdown-arrow">▼</span>
+          </button>
+          <ul class="nav-dropdown-menu">
+            <li><a href="about.html" onclick="closeAllNavDropdowns()">Profil & Metodologi</a></li>
+            <li><a href="mentors.html" onclick="closeAllNavDropdowns()">Profil Pengajar (7 Mentor)</a></li>
+            <li><a href="contact.html" onclick="closeAllNavDropdowns()">Kontak & Trial Class</a></li>
+          </ul>
+        </li>
       </ul>
 
-      <a class="btn-editorial"
-        href="https://wa.me/6285727766888?text=Halo%20Carrot%20Academy,%20saya%20ingin%20konsultasi%20program%20dan%20Trial%20Class."
-        target="_blank">WhatsApp Kami</a>
+      <a class="btn-editorial" href="contact.html">Trial Class</a>
     </div>
   </header>
 
@@ -838,20 +846,20 @@
 
           <div class="track-list">
             <div class="track-item">
-              <h4>Foundation Studio</h4>
-              <p>Membangun kepekaan garis, bentuk dasar, proporsi, dan eksplorasi media seni rupa.</p>
+              <h4>Foundation (4–9 Th)</h4>
+              <p>Kelas bilingual anak-anak dengan metode fun learning, 1x seminggu (@50 menit).</p>
             </div>
             <div class="track-item">
-              <h4>Studio Class</h4>
-              <p>Penguatan teknik ilustrasi, pencahayaan, anatomi, dan komposisi warna secara bertahap.</p>
+              <h4>Studio Class (10+ Th)</h4>
+              <p>Compound Training menyeluruh mulai dari Drawing Studio Lv 1–4, 2x seminggu (@50 menit).</p>
             </div>
             <div class="track-item">
-              <h4>Accelerated</h4>
-              <p>Program percepatan materi bagi siswa yang ingin mendalami teknik secara lebih intensif.</p>
+              <h4>Jalur Accelerated (10+ Th)</h4>
+              <p>Opsi loncat modul untuk langsung fokus ke media pilihan (Drawing / Painting / Digital).</p>
             </div>
             <div class="track-item">
               <h4>Portfolio</h4>
-              <p>Kurasi dan pengembangan karya terarah untuk persiapan studi lanjut, kompetisi, maupun karier.</p>
+              <p>Asistensi karya akhir (riset, planning, hingga finishing) dengan personalized monitoring.</p>
             </div>
           </div>
 
@@ -877,6 +885,10 @@
             href="https://wa.me/6285727766888?text=Halo%20Carrot%20Academy,%20saya%20ingin%20info%20jadwal%20dan%20detail%20program%20Bootcamp."
             target="_blank">Detail Bootcamp via WhatsApp</a>
         </div>
+      </div>
+
+      <div style="text-align:center; margin-top: 32px;">
+        <a href="program.html" class="btn-editorial btn-ghost">Lihat Penjelasan Lengkap Semua Program →</a>
       </div>
     </div>
   </section>
@@ -949,9 +961,11 @@
       </div>
 
       <div class="filter-bar">
-        <button class="filter-btn active" onclick="renderPortfolio('all', this)">Semua Siswa</button>
-        <button class="filter-btn" onclick="renderPortfolio('Carmen Janice Lawadihardja', this)">Carmen Janice Lawadihardja</button>
-        <button class="filter-btn" onclick="renderPortfolio('Micheline Phie', this)">Micheline Phie</button>
+        <button class="filter-btn active" onclick="renderPortfolio('all', this)">Semua Tahun</button>
+        <button class="filter-btn" onclick="renderPortfolio('2026', this)">2026</button>
+        <button class="filter-btn" onclick="renderPortfolio('2025', this)">2025</button>
+        <button class="filter-btn" onclick="renderPortfolio('2024', this)">2024</button>
+        <button class="filter-btn" onclick="renderPortfolio('2023', this)">2023</button>
       </div>
 
       <div class="portfolio-grid-v2" id="portfolioGrid"></div>
@@ -966,7 +980,7 @@
           <span class="kicker">Studio Work in Progress</span>
           <h2>Karya Siswa On Progress</h2>
         </div>
-        <p>Karya siswa yang sedang dalam tahap pengerjaan dan penyempurnaan untuk target portofolio NAFA Animation. Klik gambar untuk melihat ukuran penuh.</p>
+        <p>Cuplikan beberapa progres karya siswa-siswi Carrot Academy—baik dari kelas reguler maupun persiapan portofolio—yang sedang dikerjakan di studio. Klik gambar untuk melihat ukuran penuh.</p>
       </div>
 
       <div class="wip-grid-v2" id="wipGrid"></div>
@@ -1033,6 +1047,10 @@
             target="_blank">Reservasi Info 2027</a>
         </div>
       </div>
+
+      <div style="text-align:center; margin-top: 32px;">
+        <a href="events.html" class="btn-editorial btn-ghost">Lihat Semua Agenda &amp; Pameran Studio →</a>
+      </div>
     </div>
   </section>
 
@@ -1045,13 +1063,19 @@
           “Every artist was first an amateur.”
         </blockquote>
         <p style="color: var(--muted);">Kami percaya setiap siswa memiliki keunikan, kecepatan bertumbuh, dan impian
-          yang tidak dapat dibandingkan satu sama lain.</p>
+          yang tidak dapat dibandingkan satu sama lain bersama 7 mentor praktisi.</p>
 
         <div class="accreditation-card">
           <strong>Legalitas & Akreditasi Lembaga</strong><br>
           Dikelola oleh <strong>PT. Karoten Asia Pasifik</strong> — Satuan Pendidikan Nonformal dengan Izin Pendirian
           dan Izin Operasional Lembaga Kursus Pelatihan Nomor:<br>
           <code style="color: var(--terracotta-dark);">1/A.5a/31.75.02.1001.42.K-1.b/3/TM.08.18/e/2024</code>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:22px;">
+          <a href="about.html" class="btn-editorial">Kenali Kami Lebih Dekat</a>
+          <a href="mentors.html" class="btn-editorial btn-ghost">Profil 7 Pengajar</a>
+          <a href="alumni.html" class="btn-editorial btn-ghost">Alumni &amp; Prestasi</a>
         </div>
       </div>
 
@@ -1103,16 +1127,17 @@
     </div>
   </div>
 
+  <script src="nav.js"></script>
   <script src="data-karya.js"></script>
   <script>
-    function renderPortfolio(studentFilter, btn) {
+    function renderPortfolio(yearFilter, btn) {
       if (btn) {
         document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
       }
       const grid = document.getElementById('portfolioGrid');
       const items = (window.CARROT_PORTFOLIO || []).filter(item =>
-        studentFilter === 'all' || item.student === studentFilter
+        yearFilter === 'all' || item.year === yearFilter
       );
       grid.innerHTML = items.map(item => `
         <a class="portfolio-card-v2" href="karya.html?id=${encodeURIComponent(item.id)}">
@@ -1157,33 +1182,6 @@
       document.getElementById('artLightbox').classList.remove('open');
       document.body.style.overflow = '';
     }
-
-    function toggleNavDropdown(e) {
-      e.stopPropagation();
-      const dd = document.getElementById('karyaDropdown');
-      const isOpen = dd.classList.toggle('open');
-      dd.querySelector('.nav-dropdown-btn').setAttribute('aria-expanded', isOpen);
-    }
-
-    function closeNavDropdown() {
-      const dd = document.getElementById('karyaDropdown');
-      if (dd) {
-        dd.classList.remove('open');
-        dd.querySelector('.nav-dropdown-btn').setAttribute('aria-expanded', 'false');
-      }
-    }
-
-    document.addEventListener('click', function (e) {
-      const dd = document.getElementById('karyaDropdown');
-      if (dd && !dd.contains(e.target)) closeNavDropdown();
-    });
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') {
-        closeLightbox();
-        closeNavDropdown();
-      }
-    });
 
     renderPortfolio('all');
     renderWip();

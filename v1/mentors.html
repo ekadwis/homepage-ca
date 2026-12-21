@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Profil Pengajar &amp; Mentor — Carrot Academy
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet"/>
+  <link href="styles.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header>
+   <div class="container nav-wrap">
+    <a class="logo-box" href="index.html">
+     <img alt="Carrot Academy" src="logo-Carrot-Academy-web-width-500.png"/>
+    </a>
+    <ul class="nav-menu">
+     <li>
+      <a href="program.html">
+       Program
+      </a>
+     </li>
+     <li class="nav-dropdown" id="karyaDropdown">
+      <button aria-expanded="false" class="nav-dropdown-btn" onclick="toggleNavDropdown('karyaDropdown', event)" type="button">
+       Karya Siswa
+       <span class="nav-dropdown-arrow">
+        ▼
+       </span>
+      </button>
+      <ul class="nav-dropdown-menu">
+       <li>
+        <a href="index.html#artwork" onclick="closeAllNavDropdowns()">
+         Artwork of The Month
+        </a>
+       </li>
+       <li>
+        <a href="index.html#portfolio" onclick="closeAllNavDropdowns()">
+         Portfolio Siswa
+        </a>
+       </li>
+       <li>
+        <a href="index.html#progress" onclick="closeAllNavDropdowns()">
+         Karya On Progress
+        </a>
+       </li>
+       <li>
+        <a href="alumni.html" onclick="closeAllNavDropdowns()">
+         Alumni &amp; Prestasi
+        </a>
+       </li>
+      </ul>
+     </li>
+     <li>
+      <a href="events.html">
+       Events
+      </a>
+     </li>
+     <li class="nav-dropdown" id="tentangDropdown">
+      <button aria-expanded="false" class="nav-dropdown-btn active-link" onclick="toggleNavDropdown('tentangDropdown', event)" type="button">
+       Tentang Kami
+       <span class="nav-dropdown-arrow">
+        ▼
+       </span>
+      </button>
+      <ul class="nav-dropdown-menu">
+       <li>
+        <a href="about.html" onclick="closeAllNavDropdowns()">
+         Profil &amp; Metodologi
+        </a>
+       </li>
+       <li>
+        <a href="mentors.html" onclick="closeAllNavDropdowns()">
+         Profil Pengajar (7 Mentor)
+        </a>
+       </li>
+       <li>
+        <a href="contact.html" onclick="closeAllNavDropdowns()">
+         Kontak &amp; Trial Class
+        </a>
+       </li>
+      </ul>
+     </li>
+    </ul>
+    <a class="btn-art" href="contact.html">
+     Trial Class
+    </a>
+   </div>
+  </header>
+  <section class="page-hero">
+   <div class="container">
+    <span class="sticker-pill">
+     Tim Pengajar Carrot Academy • 7 Mentor
+    </span>
+    <h1>
+     Profil Pengajar &amp; Mentor Studio
+    </h1>
+    <p>
+     Dibimbing langsung oleh 7 mentor praktisi dengan kode pengajar masing-masing dan keahlian lintas media—mulai dari Traditional Drawing, Digital Illustration, Painting, hingga Crafting &amp; 3D.
+    </p>
+   </div>
+  </section>
+  <section>
+   <div class="container">
+    <div class="filter-pills">
+     <button class="filter-pill active" onclick="renderMentors('all', this)">
+      Semua Mentor (7)
+     </button>
+     <button class="filter-pill" onclick="renderMentors('Traditional Drawing', this)">
+      Traditional Drawing
+     </button>
+     <button class="filter-pill" onclick="renderMentors('Digital Illustration', this)">
+      Digital Illustration
+     </button>
+     <button class="filter-pill" onclick="renderMentors('Painting', this)">
+      Painting
+     </button>
+     <button class="filter-pill" onclick="renderMentors('Crafting &amp; 3D', this)">
+      Crafting &amp; 3D
+     </button>
+    </div>
+    <div class="grid-3" id="mentorsGrid">
+    </div>
+   </div>
+  </section>
+  <footer>
+   <div class="container">
+    <div class="footer-flex">
+     <div>
+      <div class="footer-badge">
+       <img alt="Carrot Academy" src="logo-Carrot-Academy-web-width-500.png"/>
+      </div>
+      <p>
+       Kursus ilustrasi dan seni rupa di Indonesia sejak 2008. Everybody can draw!
+      </p>
+     </div>
+     <div>
+      <h4 style="color:#fff; margin-bottom:12px;">
+       Kontak Resmi
+      </h4>
+      <p>
+       WhatsApp:
+       <a href="https://wa.me/6285727766888" target="_blank">
+        0857-2776-6888
+       </a>
+      </p>
+      <p style="margin-top:6px;">
+       Email:
+       <a href="mailto:info@carrotacademy.com">
+        info@carrotacademy.com
+       </a>
+      </p>
+     </div>
+     <div>
+      <h4 style="color:#fff; margin-bottom:12px;">
+       Alamat Studio
+      </h4>
+      <p>
+       Pertokoan Pulomas, Komplek Jl. Perintis Kemerdekaan No.4 Blok 1, RT.8/RW.8, Pulo Gadung, Jakarta Timur 13210
+      </p>
+     </div>
+    </div>
+    <p style="margin-top: 24px; font-size: 0.82rem; color: #94A3B8;">
+     © 2026 Carrot Academy (PT. Karoten Asia Pasifik).
+    </p>
+   </div>
+  </footer>
+  <script src="data-mentors.js">
+  </script>
+  <script src="nav.js">
+  </script>
+  <script>
+   function renderMentors(filter, btn) {
+      if (btn) {
+        document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const grid = document.getElementById('mentorsGrid');
+      const items = (window.CARROT_MENTORS || []).filter(m => filter === 'all' || m.specialties.includes(filter)
+      );
+      grid.innerHTML = items.map(m => `
+        <article class="mentor-card"> <div class="mentor-photo-wrap"> <span class="mentor-code">Kode: ${m.code}</span> <img loading="lazy" src="${m.photo}" alt="${m.name}"> </div> <div class="mentor-body"> <h3>${m.name}</h3> <div style="font-size:0.8rem; font-weight:800; color:var(--cobalt); margin-bottom:6px;">${m.role}</div> <div class="mentor-moto">${m.moto}</div> <div class="mentor-tags"> ${m.specialties.map(s => `<span class="mentor-tag">${s}</span>`).join('')}
+            </div> <p class="mentor-desc">${m.description}</p> </div> </article> `).join('');
+    }
+
+    renderMentors('all');
+  </script>
+ </body>
+</html>
