@@ -98,19 +98,79 @@
 
     .nav-menu {
       display: flex;
-      gap: 26px;
+      align-items: center;
+      gap: 28px;
       list-style: none;
     }
 
-    .nav-menu a {
+    .nav-menu a,
+    .nav-dropdown-btn {
       text-decoration: none;
       color: var(--ink);
       font-weight: 800;
       font-size: 0.9rem;
+      background: none;
+      border: none;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 0;
     }
 
-    .nav-menu a:hover {
+    .nav-menu a:hover,
+    .nav-dropdown-btn:hover,
+    .nav-dropdown.open .nav-dropdown-btn {
       color: var(--carrot);
+    }
+
+    .nav-dropdown {
+      position: relative;
+    }
+
+    .nav-dropdown-arrow {
+      font-size: 0.72rem;
+      transition: transform 0.18s ease;
+    }
+
+    .nav-dropdown.open .nav-dropdown-arrow {
+      transform: rotate(180deg);
+    }
+
+    .nav-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 0;
+      min-width: 225px;
+      background: var(--white);
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 5px 5px 0 var(--ink);
+      padding: 8px;
+      list-style: none;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 200;
+    }
+
+    .nav-dropdown.open .nav-dropdown-menu {
+      display: flex;
+    }
+
+    .nav-dropdown-menu a {
+      display: block;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .nav-dropdown-menu a:hover {
+      background: var(--cadmium);
+      color: var(--ink);
     }
 
     .btn-art {
@@ -555,6 +615,282 @@
       text-decoration: none;
     }
 
+    /* PORTFOLIO SISWA */
+    .portfolio-section {
+      background: var(--paper-alt);
+      border-top: 2.5px solid var(--ink);
+      border-bottom: 2.5px solid var(--ink);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .filter-pill {
+      padding: 8px 18px;
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill:hover,
+    .filter-pill.active {
+      background: var(--cadmium);
+      transform: translate(-1px, -1px);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .portfolio-card {
+      background: var(--white);
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 5px 5px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--ink);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .portfolio-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .portfolio-thumb {
+      position: relative;
+      border-bottom: 2.5px solid var(--ink);
+      background: var(--paper);
+      overflow: hidden;
+    }
+
+    .portfolio-thumb img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .portfolio-card:hover .portfolio-thumb img {
+      transform: scale(1.04);
+    }
+
+    .portfolio-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--cadmium);
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .portfolio-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .portfolio-purpose {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--cobalt);
+      margin-bottom: 4px;
+    }
+
+    .portfolio-body h3 {
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+    }
+
+    .portfolio-meta {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--carrot);
+      margin-bottom: 8px;
+    }
+
+    .portfolio-desc {
+      font-size: 0.84rem;
+      color: #444;
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .portfolio-readmore {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-top: 1.5px dashed #ccc;
+      padding-top: 10px;
+    }
+
+    /* ON PROGRESS SECTION */
+    .wip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .wip-card {
+      background: var(--white);
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 5px 5px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .wip-img-wrap {
+      position: relative;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      cursor: zoom-in;
+      background: var(--paper);
+    }
+
+    .wip-img-wrap img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.2s ease;
+    }
+
+    .wip-img-wrap:hover img {
+      transform: scale(1.03);
+    }
+
+    .wip-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--mint);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .zoom-hint {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(22, 22, 22, 0.85);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .wip-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 4px;
+    }
+
+    .wip-student {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--carrot);
+      margin-bottom: 8px;
+    }
+
+    .wip-desc {
+      font-size: 0.86rem;
+      color: #444;
+    }
+
+    /* CLICKABLE POLAROID LIGHTBOX */
+    .polaroid {
+      cursor: zoom-in;
+    }
+
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 22, 22, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+    }
+
+    .lightbox-modal.open {
+      display: flex;
+    }
+
+    .lightbox-card {
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 8px 8px 0 var(--cadmium);
+      max-width: 820px;
+      width: 100%;
+      padding: 20px;
+      position: relative;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--coral);
+      color: var(--white);
+      border: 2.5px solid var(--ink);
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .lightbox-card img {
+      width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
     @media (max-width: 980px) {
 
       .hero-grid,
@@ -563,7 +899,9 @@
         grid-template-columns: 1fr;
       }
 
-      .aotm-grid {
+      .aotm-grid,
+      .portfolio-grid,
+      .wip-grid {
         grid-template-columns: repeat(2, 1fr);
       }
 
@@ -580,7 +918,9 @@
     @media (max-width: 560px) {
 
       .sc-subgrid,
-      .aotm-grid {
+      .aotm-grid,
+      .portfolio-grid,
+      .wip-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -598,7 +938,16 @@
 
       <ul class="nav-menu">
         <li><a href="#program">Program</a></li>
-        <li><a href="#artwork">Artwork of The Month</a></li>
+        <li class="nav-dropdown" id="karyaDropdown">
+          <button type="button" class="nav-dropdown-btn" onclick="toggleNavDropdown(event)" aria-expanded="false">
+            Karya Siswa <span class="nav-dropdown-arrow">▼</span>
+          </button>
+          <ul class="nav-dropdown-menu">
+            <li><a href="#artwork" onclick="closeNavDropdown()">🎨 Artwork of The Month</a></li>
+            <li><a href="#portfolio" onclick="closeNavDropdown()">📁 Portfolio Siswa</a></li>
+            <li><a href="#progress" onclick="closeNavDropdown()">⏳ Karya On Progress</a></li>
+          </ul>
+        </li>
         <li><a href="#events">Events</a></li>
         <li><a href="#tentang">Tentang Kami</a></li>
       </ul>
@@ -718,73 +1067,97 @@
     </div>
   </section>
 
-  <!-- ARTWORK OF THE MONTH (8 KARYA - 4 PER BARIS) -->
+  <!-- ARTWORK OF THE MONTH (8 KARYA - 4 PER BARIS, KLIK POP-UP FULL) -->
   <section id="artwork">
     <div class="container">
       <div class="sec-title-wrap">
         <span class="handwritten">Kurasi karya terbaik bulan ini!</span>
         <h2>Artwork of The Month</h2>
-        <p>Apresiasi atas proses dan perkembangan karya siswa-siswi Carrot Academy dari berbagai kelas.</p>
+        <p>Apresiasi atas proses dan perkembangan karya siswa-siswi Carrot Academy. Klik gambar untuk melihat versi penuh.</p>
       </div>
 
       <div class="aotm-grid">
-        <div class="polaroid">
+        <div class="polaroid" onclick="openLightbox('assets/artworks/aotm-grandma.jpg', 'Grandma — Ekspresi & Tekstur Wajah', 'Carmen Janice Lawadihardja • Portfolio Track (Pencil on Paper)', 'Studi ekspresi senyum dan tekstur kerutan wajah menggunakan pensil untuk menangkap kehangatan karakter.')">
           <span class="aotm-num">#01</span>
-          <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=600&q=80"
-            alt="Artwork 1">
-          <strong>Eksplorasi Warna Ceria</strong>
-          <span>Foundation Studio</span>
+          <img src="assets/artworks/aotm-grandma.jpg" alt="Grandma">
+          <strong>Grandma (Ekspresi Wajah)</strong>
+          <span>Carmen Janice • Pencil</span>
         </div>
-        <div class="polaroid">
+        <div class="polaroid" onclick="openLightbox('assets/artworks/aotm-picnic.jpg', 'Picnic — Still Life & Pencahayaan', 'Carmen Janice Lawadihardja • Studio Class (Pencil on Paper)', 'Latihan still life mengamati pantulan cahaya pada cangkir logam, kain bertekstur, dan gelas hias.')">
           <span class="aotm-num">#02</span>
-          <img src="https://images.unsplash.com/photo-1547891654-e66ed7ebb968?auto=format&fit=crop&w=600&q=80"
-            alt="Artwork 2">
-          <strong>Fantasy Landscape</strong>
-          <span>Studio Class</span>
+          <img src="assets/artworks/aotm-picnic.jpg" alt="Picnic">
+          <strong>Picnic Still Life</strong>
+          <span>Carmen Janice • Studio Class</span>
         </div>
-        <div class="polaroid">
+        <div class="polaroid" onclick="openLightbox('assets/artworks/aotm-little-trouble-maker.jpg', 'Little Trouble Maker', 'Carmen Janice Lawadihardja • Studio Class (Watercolor)', 'Ilustrasi perspektif bertema fantasi abad pertengahan tentang kucing pencuri ikan yang berlari dari nelayan.')">
           <span class="aotm-num">#03</span>
-          <img src="https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?auto=format&fit=crop&w=600&q=80"
-            alt="Artwork 3">
-          <strong>Studi Cahaya & Tekstur</strong>
-          <span>Studio Class</span>
+          <img src="assets/artworks/aotm-little-trouble-maker.jpg" alt="Little Trouble Maker">
+          <strong>Little Trouble Maker</strong>
+          <span>Carmen Janice • Watercolor</span>
         </div>
-        <div class="polaroid">
+        <div class="polaroid" onclick="openLightbox('assets/artworks/aotm-little-neighborhood.jpg', 'The Little Neighborhood', 'Carmen Janice Lawadihardja • Studio Class (Watercolor)', 'Urban sketch dengan cat air untuk melatih perspektif arsitektur rumah bergaya Jepang.')">
           <span class="aotm-num">#04</span>
-          <img src="https://images.unsplash.com/photo-1561214115-f2f134cc4912?auto=format&fit=crop&w=600&q=80"
-            alt="Artwork 4">
-          <strong>Character Concept</strong>
-          <span>Accelerated</span>
+          <img src="assets/artworks/aotm-little-neighborhood.jpg" alt="The Little Neighborhood">
+          <strong>The Little Neighborhood</strong>
+          <span>Carmen Janice • Urban Sketch</span>
         </div>
-        <div class="polaroid">
+        <div class="polaroid" onclick="openLightbox('assets/artworks/aotm-home.jpg', 'Home — Background Study', 'Carmen Janice Lawadihardja • Accelerated (Digital Art)', 'Studi latar belakang untuk menghadirkan suasana hangat dan rasa pulang dengan figur koboi di bagian bawah.')">
           <span class="aotm-num">#05</span>
-          <img src="https://images.unsplash.com/photo-1515405295579-ba7b45403062?auto=format&fit=crop&w=600&q=80"
-            alt="Artwork 5">
-          <strong>Komposisi Figur & Gerak</strong>
-          <span>Portfolio Track</span>
+          <img src="assets/artworks/aotm-home.jpg" alt="Home">
+          <strong>Home (Background Study)</strong>
+          <span>Carmen Janice • Digital Art</span>
         </div>
-        <div class="polaroid">
+        <div class="polaroid" onclick="openLightbox('assets/artworks/aotm-the-savior.jpg', 'The Savior — Perspective Study', 'Carmen Janice Lawadihardja • Accelerated (Digital Art)', 'Studi perspektif karakter penjaga dengan pencahayaan dramatis dari belakang sebagai simbol harapan.')">
           <span class="aotm-num">#06</span>
-          <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80"
-            alt="Artwork 6">
-          <strong>Digital Editorial Art</strong>
-          <span>Portfolio Track</span>
+          <img src="assets/artworks/aotm-the-savior.jpg" alt="The Savior">
+          <strong>The Savior</strong>
+          <span>Carmen Janice • Digital Art</span>
         </div>
-        <div class="polaroid">
+        <div class="polaroid" onclick="openLightbox('assets/artworks/aotm-summer-magazine.png', 'Summer Magazine Cover', 'Micheline Phie • Portfolio Track (Digital Illustration)', 'Ilustrasi sampul majalah digital yang memadukan potret karakter, tipografi, dinamika garis, dan tata letak.')">
           <span class="aotm-num">#07</span>
-          <img src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=600&q=80"
-            alt="Artwork 7">
-          <strong>Dunia Imajinasi Anak</strong>
-          <span>Foundation Studio</span>
+          <img src="assets/artworks/aotm-summer-magazine.png" alt="Summer Magazine">
+          <strong>Summer Magazine</strong>
+          <span>Micheline Phie • Editorial</span>
         </div>
-        <div class="polaroid">
+        <div class="polaroid" onclick="openLightbox('assets/artworks/aotm-observational-still-life.jpg', 'Observational Still Life', 'Micheline Phie • Foundation & Studio (Pencil on Paper)', 'Gambar observasi langsung alat-alat seni di atas meja untuk melatih perspektif, proporsi, dan bayangan.')">
           <span class="aotm-num">#08</span>
-          <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80"
-            alt="Artwork 8">
-          <strong>Visual Storytelling</strong>
-          <span>Bootcamp Edition</span>
+          <img src="assets/artworks/aotm-observational-still-life.jpg" alt="Observational Still Life">
+          <strong>Observational Still Life</strong>
+          <span>Micheline Phie • Pencil</span>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO SISWA CARROT ACADEMY (KLIK MASUK KE ARTIKEL DETAIL KARYA) -->
+  <section id="portfolio" class="portfolio-section">
+    <div class="container">
+      <div class="sec-title-wrap">
+        <span class="handwritten">Karya submission kuliah seni & kompetisi!</span>
+        <h2>Portfolio Siswa Carrot Academy</h2>
+        <p>Kumpulan karya portofolio siswa yang dipersiapkan untuk seleksi kampus seni internasional (LASALLE) dan kompetisi. Klik karya untuk membaca kisah, tujuan, dan rekomendasi karya lainnya.</p>
+      </div>
+
+      <div class="filter-pills">
+        <button class="filter-pill active" onclick="renderPortfolio('all', this)">Semua Siswa</button>
+        <button class="filter-pill" onclick="renderPortfolio('Carmen Janice Lawadihardja', this)">Carmen Janice Lawadihardja</button>
+        <button class="filter-pill" onclick="renderPortfolio('Micheline Phie', this)">Micheline Phie</button>
+      </div>
+
+      <div class="portfolio-grid" id="portfolioGrid"></div>
+    </div>
+  </section>
+
+  <!-- KARYA SISWA ON PROGRESS (KLIK GAMBAR MUNCUL POP-UP FULL) -->
+  <section id="progress">
+    <div class="container">
+      <div class="sec-title-wrap">
+        <span class="handwritten">Proses kreatif di balik layar studio!</span>
+        <h2>Karya Siswa On Progress</h2>
+        <p>Daftar karya siswa yang sedang dalam tahap pengerjaan dan penyempurnaan untuk target portofolio NAFA Animation. Klik gambar untuk melihat ukuran penuh.</p>
+      </div>
+
+      <div class="wip-grid" id="wipGrid"></div>
     </div>
   </section>
 
@@ -884,6 +1257,107 @@
       </p>
     </div>
   </footer>
+
+  <!-- POPUP LIGHTBOX FULL PREVIEW (ARTWORK OF THE MONTH & ON PROGRESS) -->
+  <div class="lightbox-modal" id="artLightbox" onclick="closeLightbox()">
+    <div class="lightbox-card" onclick="event.stopPropagation()">
+      <button class="lightbox-close" onclick="closeLightbox()" aria-label="Tutup">&times;</button>
+      <img id="lbImg" src="" alt="Preview Karya Full">
+      <h3 id="lbTitle" style="font-size: 1.3rem; margin-bottom: 4px;"></h3>
+      <div id="lbMeta" style="font-size: 0.85rem; font-weight: 800; color: var(--carrot); margin-bottom: 6px;"></div>
+      <p id="lbDesc" style="font-size: 0.9rem; color: #444;"></p>
+    </div>
+  </div>
+
+  <script src="data-karya.js"></script>
+  <script>
+    function renderPortfolio(studentFilter, btn) {
+      if (btn) {
+        document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const grid = document.getElementById('portfolioGrid');
+      const items = (window.CARROT_PORTFOLIO || []).filter(item =>
+        studentFilter === 'all' || item.student === studentFilter
+      );
+      grid.innerHTML = items.map(item => `
+        <a class="portfolio-card" href="karya.html?id=${encodeURIComponent(item.id)}">
+          <div class="portfolio-thumb">
+            <span class="portfolio-tag">${item.category}</span>
+            <img src="${item.coverImage}" alt="${item.title}">
+          </div>
+          <div class="portfolio-body">
+            <div class="portfolio-purpose">${item.purpose}</div>
+            <h3>${item.title}</h3>
+            <div class="portfolio-meta">Oleh: ${item.student} • ${item.year}</div>
+            <p class="portfolio-desc">${item.summary}</p>
+            <span class="portfolio-readmore">Baca Artikel Karya →</span>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    function renderWip() {
+      const grid = document.getElementById('wipGrid');
+      const items = window.CARROT_WIP || [];
+      grid.innerHTML = items.map(item => `
+        <article class="wip-card">
+          <div class="wip-img-wrap" onclick="openLightbox('${item.image}', '${item.title.replace(/'/g, "\\'")}', '${item.student} • ${item.medium} (${item.status} — ${item.target})', '${item.description.replace(/'/g, "\\'")}')">
+            <span class="wip-badge">⏳ ${item.status}</span>
+            <img src="${item.image}" alt="${item.title}">
+            <span class="zoom-hint">🔍 Perbesar</span>
+          </div>
+          <h3>${item.title}</h3>
+          <div class="wip-student">Siswa: ${item.student} • ${item.medium}</div>
+          <p class="wip-desc">${item.description}</p>
+        </article>
+      `).join('');
+    }
+
+    function openLightbox(src, title, meta, desc) {
+      document.getElementById('lbImg').src = src;
+      document.getElementById('lbTitle').textContent = title;
+      document.getElementById('lbMeta').textContent = meta || '';
+      document.getElementById('lbDesc').textContent = desc || '';
+      document.getElementById('artLightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('artLightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function toggleNavDropdown(e) {
+      e.stopPropagation();
+      const dd = document.getElementById('karyaDropdown');
+      const isOpen = dd.classList.toggle('open');
+      dd.querySelector('.nav-dropdown-btn').setAttribute('aria-expanded', isOpen);
+    }
+
+    function closeNavDropdown() {
+      const dd = document.getElementById('karyaDropdown');
+      if (dd) {
+        dd.classList.remove('open');
+        dd.querySelector('.nav-dropdown-btn').setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    document.addEventListener('click', function (e) {
+      const dd = document.getElementById('karyaDropdown');
+      if (dd && !dd.contains(e.target)) closeNavDropdown();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeLightbox();
+        closeNavDropdown();
+      }
+    });
+
+    renderPortfolio('all');
+    renderWip();
+  </script>
 
 </body>
 

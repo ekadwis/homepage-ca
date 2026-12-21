@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artikel Karya Portfolio — Carrot Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FAF6EE;
+      --paper-alt: #F2ECE0;
+      --ink: #161616;
+      --carrot: #F37021;
+      --cadmium: #FFD23F;
+      --cobalt: #2B59C3;
+      --mint: #2EC4B6;
+      --coral: #FF5964;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(22, 22, 22, 0.14) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--paper);
+      border-bottom: 2.5px solid var(--ink);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 16px;
+    }
+
+    .logo-box {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      padding: 6px 14px;
+      border-radius: 10px;
+      box-shadow: 3px 3px 0 var(--ink);
+      transform: rotate(-1.5deg);
+    }
+
+    .logo-box img {
+      height: 32px;
+      display: block;
+    }
+
+    .btn-art {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      background: var(--carrot);
+      color: var(--white);
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      box-shadow: 4px 4px 0 var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn-art:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .article-wrap {
+      padding: 48px 0 64px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .article-card {
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 22px;
+      padding: 36px;
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .article-card h1 {
+      font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+      margin-bottom: 18px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 28px;
+    }
+
+    .meta-item span {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #666;
+    }
+
+    .meta-item strong {
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .hero-artwork {
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--paper-alt);
+      margin-bottom: 28px;
+      cursor: zoom-in;
+      position: relative;
+    }
+
+    .hero-artwork img {
+      width: 100%;
+      max-height: 540px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .zoom-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(22, 22, 22, 0.85);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+
+    .article-body {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .prose p {
+      font-size: 1rem;
+      margin-bottom: 16px;
+      color: #262626;
+    }
+
+    .side-box {
+      background: var(--paper);
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .side-box h3 {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .learning-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .learning-list li {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .gallery-section {
+      margin-top: 34px;
+      padding-top: 28px;
+      border-top: 2px dashed #ccc;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .gallery-item {
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--paper);
+      cursor: zoom-in;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-item figcaption {
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--white);
+      border-top: 2px solid var(--ink);
+    }
+
+    /* REKOMENDASI KARYA LAINNYA */
+    .related-section {
+      margin-top: 56px;
+    }
+
+    .related-head {
+      margin-bottom: 24px;
+    }
+
+    .handwritten {
+      font-family: 'Caveat', cursive;
+      font-size: 1.55rem;
+      color: var(--carrot);
+      display: inline-block;
+      transform: rotate(-1.5deg);
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .related-card {
+      background: var(--white);
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 5px 5px 0 var(--ink);
+      text-decoration: none;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease;
+    }
+
+    .related-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0 var(--ink);
+    }
+
+    .related-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-bottom: 2px solid var(--ink);
+      display: block;
+    }
+
+    .related-card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .related-card-body strong {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .related-card-body span {
+      font-size: 0.8rem;
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    /* LIGHTBOX */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 22, 22, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+    }
+
+    .lightbox-modal.open {
+      display: flex;
+    }
+
+    .lightbox-card {
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 8px 8px 0 var(--cadmium);
+      max-width: 860px;
+      width: 100%;
+      padding: 18px;
+      position: relative;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--coral);
+      color: var(--white);
+      border: 2.5px solid var(--ink);
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .lightbox-card img {
+      width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+    }
+
+    @media (max-width: 860px) {
+      .meta-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .article-body,
+      .related-grid,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .article-card {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo-box">
+        <img src="logo-Carrot-Academy-web-width-500.png" alt="Carrot Academy">
+      </a>
+      <a href="index.html#portfolio" class="btn-art btn-white">← Kembali ke Portfolio</a>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <div class="container">
+      <div class="breadcrumb">
+        <span style="font-size: 0.85rem; font-weight: 700; color: #555;">
+          <a href="index.html" style="color: var(--ink); text-decoration: none;">Beranda</a> /
+          <a href="index.html#portfolio" style="color: var(--ink); text-decoration: none;">Portfolio Siswa</a> /
+          <span id="crumbTitle">Detail Karya</span>
+        </span>
+      </div>
+
+      <article class="article-card" id="articleContainer"></article>
+
+      <section class="related-section" id="relatedSection">
+        <div class="related-head">
+          <span class="handwritten">Jelajahi karya lainnya!</span>
+          <h2 id="relatedHeading">Rekomendasi Karya Lainnya</h2>
+        </div>
+        <div class="related-grid" id="relatedGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="lightbox-modal" id="artLightbox" onclick="closeLightbox()">
+    <div class="lightbox-card" onclick="event.stopPropagation()">
+      <button class="lightbox-close" onclick="closeLightbox()" aria-label="Tutup">&times;</button>
+      <img id="lbImg" src="" alt="Preview Full">
+      <p id="lbCaption" style="margin-top: 10px; font-weight: 700; font-size: 0.9rem;"></p>
+    </div>
+  </div>
+
+  <script src="data-karya.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    const works = window.CARROT_PORTFOLIO || [];
+    const work = works.find(w => w.id === id) || works[0];
+
+    if (work) {
+      document.title = `${work.title} — Portfolio ${work.student} | Carrot Academy`;
+      document.getElementById('crumbTitle').textContent = work.title;
+
+      const galleryHtml = (work.gallery && work.gallery.length > 1) ? `
+        <div class="gallery-section">
+          <h3>Galeri & Detail Karya</h3>
+          <div class="gallery-grid">
+            ${work.gallery.map(g => `
+              <figure class="gallery-item" onclick="openLightbox('${g.src}', '${g.caption.replace(/'/g, "\\'")}')">
+                <img src="${g.src}" alt="${g.caption}">
+                <figcaption>${g.caption}</figcaption>
+              </figure>
+            `).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      document.getElementById('articleContainer').innerHTML = `
+        <div class="badge-row">
+          <span class="pill" style="background: var(--cadmium);">${work.category}</span>
+          <span class="pill" style="background: var(--mint);">${work.purpose}</span>
+        </div>
+
+        <h1>${work.title}</h1>
+
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span>Pembuat Karya</span>
+            <strong>${work.student}</strong>
+          </div>
+          <div class="meta-item">
+            <span>Program</span>
+            <strong>${work.program}</strong>
+          </div>
+          <div class="meta-item">
+            <span>Medium</span>
+            <strong>${work.medium}</strong>
+          </div>
+          <div class="meta-item">
+            <span>Tahun</span>
+            <strong>${work.year}</strong>
+          </div>
+        </div>
+
+        <div class="hero-artwork" onclick="openLightbox('${work.coverImage}', '${work.title.replace(/'/g, "\\'")} — ${work.student}')">
+          <img src="${work.coverImage}" alt="${work.title}">
+          <span class="zoom-badge">🔍 Klik untuk lihat versi penuh</span>
+        </div>
+
+        <div class="article-body">
+          <div class="prose">
+            <h2 style="font-size: 1.45rem; margin-bottom: 12px;">Cerita & Tujuan Pembuatan Karya</h2>
+            ${work.articleParagraphs.map(p => `<p>${p}</p>`).join('')}
+          </div>
+
+          <aside class="side-box">
+            <h3>Tentang Pembuat</h3>
+            <p style="font-size: 0.88rem; color: #444; margin-bottom: 16px;"><strong>${work.student}</strong> — ${work.studentBio}</p>
+
+            <h3>Fokus Skill yang Dilatih</h3>
+            <ul class="learning-list">
+              ${work.learningPoints.map(pt => `<li>✦ ${pt}</li>`).join('')}
+            </ul>
+
+            <a class="btn-art" style="width: 100%; margin-top: 18px;"
+              href="https://wa.me/6285727766888?text=${encodeURIComponent('Halo Carrot Academy, saya tertarik dengan Program Portfolio Track seperti karya ' + work.title + '.')}"
+              target="_blank">Konsultasi Portfolio Track</a>
+          </aside>
+        </div>
+
+        ${galleryHtml}
+      `;
+
+      const related = works.filter(w => w.student === work.student && w.id !== work.id);
+      document.getElementById('relatedHeading').textContent = `Rekomendasi Karya Lainnya oleh ${work.student}`;
+      document.getElementById('relatedGrid').innerHTML = related.map(r => `
+        <a class="related-card" href="karya.html?id=${encodeURIComponent(r.id)}">
+          <img src="${r.coverImage}" alt="${r.title}">
+          <div class="related-card-body">
+            <strong>${r.title}</strong>
+            <span>${r.medium} • ${r.year}</span>
+            <p style="font-size: 0.82rem; color: #444; margin-top: auto;">${r.purpose}</p>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    function openLightbox(src, caption) {
+      document.getElementById('lbImg').src = src;
+      document.getElementById('lbCaption').textContent = caption || '';
+      document.getElementById('artLightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('artLightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+
+</html>
