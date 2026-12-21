@@ -1,0 +1,6 @@
+# File sumber PowerPoint mentah (~84 MB) disimpan lokal saja, tidak di-push ke GitHub
+assets/*.pptx
+
+# OS junk
+.DS_Store
+Thumbs.db

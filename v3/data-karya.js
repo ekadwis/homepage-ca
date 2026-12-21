@@ -12,10 +12,10 @@ window.CARROT_PORTFOLIO = [
     program: "Portfolio Track",
     medium: "Pencil on Paper",
     year: "2023",
-    coverImage: "assets/artworks/carmen-indonesia-culture.jpg",
+    coverImage: "assets/artworks/carmen-indonesia-culture.webp",
     gallery: [
-      { src: "assets/artworks/carmen-indonesia-culture.jpg", caption: "Karya utama — komposisi keberagaman budaya Nusantara" },
-      { src: "assets/artworks/carmen-indonesia-culture-2.png", caption: "Detail eksplorasi tekstur & elemen tradisi" }
+      { src: "assets/artworks/carmen-indonesia-culture.webp", caption: "Karya utama — komposisi keberagaman budaya Nusantara" },
+      { src: "assets/artworks/carmen-indonesia-culture-2.webp", caption: "Detail eksplorasi tekstur & elemen tradisi" }
     ],
     summary: "Karya peraih Gold Award SIAT 2023 yang mengangkat harmoni keberagaman budaya Indonesia dari lebih dari 17.000 pulau.",
     articleParagraphs: [
@@ -39,9 +39,9 @@ window.CARROT_PORTFOLIO = [
     program: "Portfolio Track",
     medium: "Pencil & Pen on A3 Paper",
     year: "2024",
-    coverImage: "assets/artworks/carmen-dream-world.jpg",
+    coverImage: "assets/artworks/carmen-dream-world.webp",
     gallery: [
-      { src: "assets/artworks/carmen-dream-world.jpg", caption: "Ilustrasi A3 — harmoni teknologi, alam, dan budaya Batik Parang" }
+      { src: "assets/artworks/carmen-dream-world.webp", caption: "Ilustrasi A3 — harmoni teknologi, alam, dan budaya Batik Parang" }
     ],
     summary: "Karya peraih Bronze Award SIAT 2024 tentang harapan perdamaian dunia, keseimbangan alam-teknologi, dan motif Batik Parang.",
     articleParagraphs: [
@@ -65,10 +65,10 @@ window.CARROT_PORTFOLIO = [
     program: "Portfolio Track",
     medium: "Pencil on Paper",
     year: "2023",
-    coverImage: "assets/artworks/carmen-inverse-original.jpg",
+    coverImage: "assets/artworks/carmen-inverse-original.webp",
     gallery: [
-      { src: "assets/artworks/carmen-inverse-original.jpg", caption: "Hasil gambar asli di atas kertas sebelum di-invert" },
-      { src: "assets/artworks/carmen-inverse-inverted.jpg", caption: "Hasil setelah warna di-invert — memperlihatkan pencahayaan natural" }
+      { src: "assets/artworks/carmen-inverse-original.webp", caption: "Hasil gambar asli di atas kertas sebelum di-invert" },
+      { src: "assets/artworks/carmen-inverse-inverted.webp", caption: "Hasil setelah warna di-invert — memperlihatkan pencahayaan natural" }
     ],
     summary: "Studi teknik pensil terbalik (inverted lighting) untuk memahami cara kerja cahaya dan bayangan pada potret wajah.",
     articleParagraphs: [
@@ -92,9 +92,9 @@ window.CARROT_PORTFOLIO = [
     program: "Portfolio Track",
     medium: "Digital Drawing",
     year: "2025",
-    coverImage: "assets/artworks/carmen-tygarius.png",
+    coverImage: "assets/artworks/carmen-tygarius.webp",
     gallery: [
-      { src: "assets/artworks/carmen-tygarius.png", caption: "Desain karakter Tygarius dengan pola cahaya bioluminesen" }
+      { src: "assets/artworks/carmen-tygarius.webp", caption: "Desain karakter Tygarius dengan pola cahaya bioluminesen" }
     ],
     summary: "Konsep karakter orisinal bertema petualangan laut dengan tanda tubuh bercahaya dan latar belakang cerita yang kuat.",
     articleParagraphs: [
@@ -118,9 +118,9 @@ window.CARROT_PORTFOLIO = [
     program: "Portfolio Track",
     medium: "Digital Illustration",
     year: "2025",
-    coverImage: "assets/artworks/micheline-queen-of-sea.png",
+    coverImage: "assets/artworks/micheline-queen-of-sea.webp",
     gallery: [
-      { src: "assets/artworks/micheline-queen-of-sea.png", caption: "Ilustrasi key visual Nyi Roro Kidul dengan komposisi simetris" }
+      { src: "assets/artworks/micheline-queen-of-sea.webp", caption: "Ilustrasi key visual Nyi Roro Kidul dengan komposisi simetris" }
     ],
     summary: "Interpretasi visual legenda Nyi Roro Kidul dengan komposisi simetris, aliran ombak dinamis, dan ekspresi penuh wibawa.",
     articleParagraphs: [
@@ -144,10 +144,10 @@ window.CARROT_PORTFOLIO = [
     program: "Portfolio Track",
     medium: "Digital Illustration",
     year: "2025",
-    coverImage: "assets/artworks/micheline-nyi-roro-turnaround.png",
+    coverImage: "assets/artworks/micheline-nyi-roro-turnaround.webp",
     gallery: [
-      { src: "assets/artworks/micheline-nyi-roro-turnaround.png", caption: "Character turnaround multi-sudut pandang" },
-      { src: "assets/artworks/micheline-nyi-roro-expressions.png", caption: "Expression sheet — eksplorasi 6 ekspresi emosi wajah" }
+      { src: "assets/artworks/micheline-nyi-roro-turnaround.webp", caption: "Character turnaround multi-sudut pandang" },
+      { src: "assets/artworks/micheline-nyi-roro-expressions.webp", caption: "Expression sheet — eksplorasi 6 ekspresi emosi wajah" }
     ],
     summary: "Lembar produksi karakter (turnaround & 6 ekspresi wajah) untuk menjaga konsistensi desain dalam produksi animasi.",
     articleParagraphs: [
@@ -171,10 +171,10 @@ window.CARROT_PORTFOLIO = [
     program: "Portfolio Track",
     medium: "Digital Illustration",
     year: "2026",
-    coverImage: "assets/artworks/micheline-storyboard-1.png",
+    coverImage: "assets/artworks/micheline-storyboard-1.webp",
     gallery: [
-      { src: "assets/artworks/micheline-storyboard-1.png", caption: "Storyboard bagian 1 — konflik awal di istana" },
-      { src: "assets/artworks/micheline-storyboard-2.png", caption: "Storyboard bagian 2 — transformasi menuju penguasa samudra" }
+      { src: "assets/artworks/micheline-storyboard-1.webp", caption: "Storyboard bagian 1 — konflik awal di istana" },
+      { src: "assets/artworks/micheline-storyboard-2.webp", caption: "Storyboard bagian 2 — transformasi menuju penguasa samudra" }
     ],
     summary: "Rangkaian storyboard naratif yang menceritakan kisah Nyi Roro Kidul sebelum bertransformasi menjadi Ratu Laut Selatan.",
     articleParagraphs: [
@@ -198,10 +198,10 @@ window.CARROT_PORTFOLIO = [
     program: "Portfolio Track",
     medium: "Clay & Acrylic Paint",
     year: "2025",
-    coverImage: "assets/artworks/micheline-deities-sajen.png",
+    coverImage: "assets/artworks/micheline-deities-sajen.webp",
     gallery: [
-      { src: "assets/artworks/micheline-deities-sajen.png", caption: "Hasil akhir karya 3D clay The Deities' Sajen" },
-      { src: "assets/artworks/micheline-deities-sajen-2.png", caption: "Detail bentuk kelopak bunga, daun pandan, dan pewarnaan" }
+      { src: "assets/artworks/micheline-deities-sajen.webp", caption: "Hasil akhir karya 3D clay The Deities' Sajen" },
+      { src: "assets/artworks/micheline-deities-sajen-2.webp", caption: "Detail bentuk kelopak bunga, daun pandan, dan pewarnaan" }
     ],
     summary: "Karya 3D berbahan clay yang terinspirasi dari sesajen tradisional Indonesia, lengkap dengan studi bentuk organik dan pewarnaan.",
     articleParagraphs: [
@@ -225,7 +225,7 @@ window.CARROT_WIP = [
     target: "NAFA Animation Portfolio",
     medium: "Digital",
     status: "On Progress",
-    image: "assets/artworks/progress-digital-drawing.png",
+    image: "assets/artworks/progress-digital-drawing.webp",
     description: "Eksplorasi rendering digital dan pencahayaan karakter sebagai bagian dari daftar pemenuhan portofolio animasi NAFA."
   },
   {
@@ -235,7 +235,7 @@ window.CARROT_WIP = [
     target: "NAFA Animation Portfolio",
     medium: "Pencil",
     status: "On Progress",
-    image: "assets/artworks/progress-texture-value.png",
+    image: "assets/artworks/progress-texture-value.webp",
     description: "Latihan membedakan material dan gradasi gelap-terang menggunakan pensil untuk memperkuat kedalaman gambar observasi."
   },
   {
@@ -245,7 +245,7 @@ window.CARROT_WIP = [
     target: "NAFA Animation Portfolio",
     medium: "Watercolor",
     status: "On Progress",
-    image: "assets/artworks/progress-still-life-watercolor.png",
+    image: "assets/artworks/progress-still-life-watercolor.webp",
     description: "Studi benda mati menggunakan cat air untuk melatih kontrol transparansi warna, bayangan basah, dan komposisi meja."
   },
   {
@@ -255,7 +255,7 @@ window.CARROT_WIP = [
     target: "NAFA Animation Portfolio",
     medium: "Color Pencil",
     status: "On Progress",
-    image: "assets/artworks/progress-sketches-colorpencil.png",
+    image: "assets/artworks/progress-sketches-colorpencil.webp",
     description: "Kumpulan sketsa cepat menggunakan pensil warna untuk menangkap gestur, bentuk dasar, dan palet warna spontan."
   },
   {
@@ -265,7 +265,7 @@ window.CARROT_WIP = [
     target: "NAFA Animation Portfolio",
     medium: "Watercolor",
     status: "On Progress",
-    image: "assets/artworks/progress-urban-sketching.png",
+    image: "assets/artworks/progress-urban-sketching.webp",
     description: "Sketsa arsitektur dan suasana ruang kota secara langsung dengan teknik garis ink dan sapuan cat air."
   },
   {
@@ -275,7 +275,7 @@ window.CARROT_WIP = [
     target: "NAFA Animation Portfolio",
     medium: "Clay",
     status: "On Progress",
-    image: "assets/artworks/progress-3d-clay-wip.png",
+    image: "assets/artworks/progress-3d-clay-wip.webp",
     description: "Proses pembentukan model 3D berbahan clay dalam tahap penyempurnaan proporsi dan detail permukaan sebelum finishing."
   }
 ];
